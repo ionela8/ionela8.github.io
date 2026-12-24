@@ -2228,3 +2228,12 @@ body {
   color: var(--muted);
   line-height: 1.15;
 }
+
+/* Slightly more compact Art cards so both photos + reflections sit comfortably on screen */
+#art-gallery {
+  max-width: 920px;
+}
+
+.g-media {
+  aspect-ratio: 4 / 2.85;
+}
