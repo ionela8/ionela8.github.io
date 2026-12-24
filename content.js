@@ -1,0 +1,563 @@
+/**
+ * SITE CONTENT — IONELA POPA (EN / RO)
+ * Portfolio structure: Home (index) → Research · Questions · Art · Mentorship · CV · Contact
+ */
+
+const INSTITUTIONS_EN = [
+  { name: "UWC Mostar", meta: "Mostar · 2018–20", start: 2018.67, end: 2020.42, type: "study", lane: 0 },
+  { name: "St. Olaf College", meta: "Minnesota · 2020–24", start: 2020.67, end: 2024.42, type: "study", lane: 0 },
+  { name: "University of Rochester", meta: "New York · 2023", start: 2023.37, end: 2023.67, type: "research", lane: 1 },
+  { name: "KU Leuven", meta: "Belgium · 2025", start: 2025.0, end: 2025.5, type: "study", lane: 2 },
+  { name: "Fermilab", meta: "Illinois · 2025", start: 2025.67, end: 2025.95, type: "research", lane: 1 },
+  { name: "Northwestern University", meta: "Illinois · 2025–26", start: 2025.67, end: 2026.25, type: "research", lane: 3, align: "end" },
+  { name: "Texas A&M University", meta: "Texas · 2026–", start: 2026.6, end: null, type: "study", lane: 0, align: "end" },
+];
+
+const INSTITUTIONS_RO = [
+  { name: "UWC Mostar", meta: "Mostar · 2018–20", start: 2018.67, end: 2020.42, type: "study", lane: 0 },
+  { name: "St. Olaf College", meta: "Minnesota · 2020–24", start: 2020.67, end: 2024.42, type: "study", lane: 0 },
+  { name: "University of Rochester", meta: "New York · 2023", start: 2023.37, end: 2023.67, type: "research", lane: 1 },
+  { name: "KU Leuven", meta: "Belgia · 2025", start: 2025.0, end: 2025.5, type: "study", lane: 2 },
+  { name: "Fermilab", meta: "Illinois · 2025", start: 2025.67, end: 2025.95, type: "research", lane: 1 },
+  { name: "Northwestern University", meta: "Illinois · 2025–26", start: 2025.67, end: 2026.25, type: "research", lane: 3, align: "end" },
+  { name: "Texas A&M University", meta: "Texas · 2026–", start: 2026.6, end: null, type: "study", lane: 0, align: "end" },
+];
+
+const SOCIALS = [
+  { name: "Email", href: "mailto:ionela@tamu.edu", icon: "email" },
+  { name: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
+  { name: "Google Scholar", href: "https://scholar.google.com", icon: "scholar" },
+  { name: "Instagram", href: "https://instagram.com", icon: "instagram" },
+];
+
+window.SITE_LOCALES = {
+  /* ======================================================================
+     ENGLISH
+     ====================================================================== */
+  en: {
+    lang: "en",
+    pageTitle: "Ionela Popa — Physics · Texas A&M University",
+    ui: {
+      nav: {
+        research: "Research",
+        questions: "Questions",
+        art: "Art",
+        mentorship: "Mentorship",
+        cv: "CV",
+        contact: "Contact",
+      },
+      themeToDark: "Switch to dark mode",
+      themeToLight: "Switch to light mode",
+      videoPause: "Pause",
+      videoPlay: "Play",
+      back: "← Home",
+      timelineStudy: "Study",
+      timelineResearch: "Research",
+      now: "Now",
+      explore: "Explore",
+      footerNote: "Ionela Popa · Department of Physics, Texas A&M University",
+    },
+
+    hero: {
+      eyebrow: "PhD student · Department of Physics, Texas A&M",
+      first: "Ionela",
+      last: "Popa",
+      tagline: "Theoretical physics — quantum field theory and gravity.",
+      portraitAlt: "Ionela Popa at CERN",
+      intro:
+        "I'm a first-year PhD student in physics at Texas A&M, focusing on theoretical physics. Before that, I studied at St. Olaf College and KU Leuven and did research at Fermilab and Northwestern. Outside physics, I play guitar and mentor students in science.",
+    },
+
+    tiles: {
+      location: "College Station, TX",
+      photoCaption: "CERN · Geneva",
+      research: { label: "Research", title: "Theoretical physics", topics: ["Quantum field theory", "Gravity", "Symmetry"] },
+      questions: { label: "Questions I think about" },
+      art: { label: "Music & theater", title: "Guitar · Stage" },
+      mentorship: { label: "Mentorship", title: "Teaching students in science" },
+      cv: { label: "CV", title: "Education & experience" },
+      contact: { label: "Contact", timeLabel: "Local time" },
+    },
+
+    cards: [
+      {
+        target: "research",
+        title: "Research",
+        line: "Theory, plus earlier lab work.",
+        media: { type: "topics", items: ["Quantum field theory", "Gravity", "Symmetry"] },
+      },
+      {
+        target: "questions",
+        title: "Questions",
+        line: "Open problems I like thinking about.",
+        media: { type: "diagram", motif: "emergence" },
+      },
+      {
+        target: "art",
+        title: "Music & theater",
+        line: "Classical guitar and stage acting.",
+        media: { type: "image", src: "assets/art-guitar.jpg", alt: "Ionela playing guitar", focus: "50% 78%" },
+      },
+      {
+        target: "mentorship",
+        title: "Mentorship",
+        line: "Teaching and mentoring students in science.",
+        media: { type: "image", src: "assets/moldova-crop.jpg", alt: "Ionela with the flag of Moldova", focus: "50% 30%" },
+      },
+      {
+        target: "cv",
+        title: "CV",
+        line: "Education, research, honors, skills.",
+        media: { type: "list" },
+      },
+    ],
+
+    research: {
+      kicker: "Research",
+      heading: "Research",
+      intro:
+        "I'm working in theoretical physics, with interests in quantum field theory and gravity. My earlier research was mostly computational and experimental.",
+      videoAlt: "Ionela writing on a blackboard",
+      journeyTitle: "Timeline",
+      groups: [
+        {
+          title: "Theory",
+          items: [
+            {
+              year: "2025",
+              category: "KU Leuven",
+              title: "Graduate coursework in theoretical physics",
+              summary: "Quantum field theory, gauge theories and the Standard Model, renormalization, and symmetry breaking.",
+            },
+            {
+              year: "2022–24",
+              category: "St. Olaf College",
+              title: "Theoretical models in biophysics and acoustics",
+              summary: "Analyzed the triplet–singlet hypothesis of magnetoreception in zebra finches, and built a Lagrangian coupled-oscillator model of the Ormia ear.",
+            },
+          ],
+        },
+        {
+          title: "Earlier research · computational & experimental",
+          items: [
+            {
+              year: "2025",
+              category: "Fermilab · SQMS Center",
+              title: "Circuit-QED simulation of a lithium niobate–RF cavity system",
+              summary: "Modeled a hybrid lithium niobate–cavity system for quantum transduction.",
+            },
+            {
+              year: "2025–26",
+              category: "Northwestern University",
+              title: "Cryogenic 3ω thermal transport and Kondo physics in lithium niobate",
+              summary: "Microfabrication and low-temperature thermal measurements using the 3ω method.",
+            },
+            {
+              year: "2023",
+              category: "University of Rochester",
+              title: "Atomic Layer Deposition for superconducting qubits",
+              summary: "Integrated and automated an ALD system in MATLAB for qubit fabrication.",
+            },
+            {
+              year: "2022–24",
+              category: "St. Olaf College",
+              title: "A low-cost 1.42 GHz hydrogen-line radio telescope",
+              summary: "Built with a small team as a teaching resource for students.",
+            },
+          ],
+        },
+      ],
+    },
+    institutions: INSTITUTIONS_EN,
+
+    questions: {
+      kicker: "Questions",
+      heading: "Questions",
+      intro: "The open questions I find most interesting.",
+      items: [
+        {
+          tag: "Emergent spacetime",
+          motif: "emergence",
+          question: "Is spacetime fundamental?",
+          short: "Holographic dualities suggest that spacetime geometry can emerge from entanglement in a quantum system without gravity.",
+        },
+        {
+          tag: "Black holes",
+          motif: "horizon",
+          question: "Is information lost in black hole evaporation?",
+          short: "The answer is a sharp test of how gravity and quantum mechanics fit together.",
+        },
+        {
+          tag: "Time",
+          motif: "time",
+          question: "Why does time have a direction?",
+          short: "Microscopic laws are nearly time-symmetric, yet entropy increases. The asymmetry seems to trace back to a low-entropy early universe.",
+        },
+        {
+          tag: "Symmetry",
+          motif: "symmetry",
+          question: "What links superconductors and the Higgs mechanism?",
+          short: "Spontaneous symmetry breaking connects condensed matter and particle physics in a surprisingly direct way.",
+        },
+        {
+          tag: "Access",
+          motif: "humanity",
+          question: "Who gets to do physics?",
+          short: "Access to science still depends too much on where you grow up and on gender. That's why I mentor.",
+        },
+      ],
+    },
+
+    art: {
+      kicker: "Art",
+      heading: "Music &amp; theater",
+      text: "Outside the lab: classical guitar for ten years and theater for five.",
+      items: [
+        { image: "assets/guitar-crop.jpg", focus: "45% 50%", captionTop: true, duration: "10 years", title: "Guitar", line: "Classical and acoustic.", alt: "Ionela playing classical guitar in an open field" },
+        { image: "assets/art-theater.jpg", focus: "50% 35%", duration: "5 years", title: "Theater", line: "Stage acting.", alt: "Ionela performing on stage under a spotlight" },
+      ],
+    },
+
+    mentorship: {
+      kicker: "Mentorship",
+      heading: "Mentorship",
+      lead: "First in my family to pursue higher education.",
+      countries: ["Moldova", "Bosnia & Herzegovina", "Switzerland", "Belgium", "United States"],
+      teachingTitle: "Teaching & global mentorship",
+      teachingParagraph:
+        "Teaching is one of the things I love most — and as I continue gaining experience as a scientist, I intend to be a mentor for students in science. My current focus is mentoring girls from Afghanistan through the HAQ Foundation, and in the future I hope to expand this into a global mentorship network across the world to give back the UWC values of peace, curiosity, and equal opportunity through education.",
+      image: "assets/moldova-crop.jpg",
+      alt: "Ionela holding the flag of Moldova",
+      badge: "Moldova",
+      historyTitle: "Teaching & outreach",
+      items: [
+        { year: "2026–", category: "HAQ Foundation", title: "Mentoring girls in Afghanistan in math and physics", summary: "Supporting girls' education while formal schooling is restricted." },
+        { year: "2021–22", category: "Breakthrough Miami", title: "Physics Teaching Fellow", summary: "Inquiry-based physics for students from underserved communities." },
+        { year: "2020–24", category: "St. Olaf · TEAM-UP & SWiPE", title: "Astronomy & math TA · Women in Physics organizer", summary: "Observing sessions, calculus reviews, alumni panel, community events." },
+        { year: "2017–20", category: "UWC Mostar · Pestalozzi Foundation", title: "Peer mentor & gender-equity workshops", summary: "Mentored 15 girls in their first IB year; workshop for 50 students in Floresti, Moldova." },
+      ],
+    },
+
+    cv: {
+      kicker: "CV",
+      heading: "Curriculum vitae",
+      downloadLabel: "Request PDF",
+      downloadHref: "mailto:ionela@tamu.edu?subject=CV%20Request",
+      sections: [
+        {
+          title: "Education",
+          entries: [
+            { period: "2026 –", role: "PhD in Physics", place: "Texas A&M University" },
+            { period: "2025", role: "Graduate coursework, theoretical physics", place: "KU Leuven" },
+            { period: "2024", role: "BA in Physics with Distinction", place: "St. Olaf College" },
+            { period: "2020", role: "IB Bilingual Diploma", place: "UWC Mostar" },
+          ],
+        },
+        {
+          title: "Research",
+          entries: [
+            { period: "2025 – 26", role: "Quantum Computing Scholar", place: "Northwestern University" },
+            { period: "2025", role: "Intern, SQMS Center", place: "Fermilab" },
+            { period: "2023", role: "Quantum Computing Researcher", place: "University of Rochester" },
+            { period: "2022 – 24", role: "Undergraduate Researcher", place: "St. Olaf College" },
+          ],
+        },
+        {
+          title: "Honors",
+          entries: [
+            { period: "2025", role: "Best Poster Award", place: "Fermilab Quantum Universe Symposium" },
+            { period: "2025", role: "Global Quantum Leap Program", place: "Fermilab & Northwestern" },
+            { period: "2020 – 24", role: "UWC scholarship", place: "St. Olaf College" },
+            { period: "2023", role: "Steen Research Fellowship", place: "St. Olaf College" },
+            { period: "2023", role: "Johnson & Johnson Innovation Award", place: "" },
+          ],
+        },
+        {
+          title: "Skills",
+          entries: [
+            { period: "Theory", role: "QFT, gauge theories, renormalization group, Kondo physics", place: "" },
+            { period: "Lab", role: "Cleanroom, photolithography, thin films, cryogenics", place: "" },
+            { period: "Tools", role: "Python / QuTiP, MATLAB, ANSYS", place: "" },
+            { period: "Languages", role: "Romanian (native), Russian, English", place: "" },
+          ],
+        },
+      ],
+    },
+
+    contact: {
+      kicker: "Contact",
+      heading: "Contact",
+      text: "For research, mentorship, or collaboration.",
+      email: "ionela@tamu.edu",
+      secondaryEmail: "ipopa.research@gmail.com",
+      affiliation: "Department of Physics · Texas A&M University · College Station, TX",
+    },
+
+    socials: SOCIALS,
+  },
+
+  /* ======================================================================
+     ROMÂNĂ
+     ====================================================================== */
+  ro: {
+    lang: "ro",
+    pageTitle: "Ionela Popa — Fizică · Texas A&M University",
+    ui: {
+      nav: {
+        research: "Cercetare",
+        questions: "Întrebări",
+        art: "Artă",
+        mentorship: "Mentorat",
+        cv: "CV",
+        contact: "Contact",
+      },
+      themeToDark: "Mod întunecat",
+      themeToLight: "Mod luminos",
+      videoPause: "Pauză",
+      videoPlay: "Redă",
+      back: "← Acasă",
+      timelineStudy: "Studii",
+      timelineResearch: "Cercetare",
+      now: "Acum",
+      explore: "Explorează",
+      footerNote: "Ionela Popa · Departamentul de Fizică, Texas A&M University",
+    },
+
+    hero: {
+      eyebrow: "Doctorandă · Departamentul de Fizică, Texas A&M",
+      first: "Ionela",
+      last: "Popa",
+      tagline: "Fizică teoretică — teoria cuantică a câmpurilor și gravitație.",
+      portraitAlt: "Ionela Popa la CERN",
+      intro:
+        "Sunt doctorandă în anul întâi la Departamentul de Fizică al Texas A&M, cu accent pe fizica teoretică. Înainte am studiat la St. Olaf College și KU Leuven și am făcut cercetare la Fermilab și Northwestern. În afara fizicii cânt la chitară și fac mentorat pentru elevi și studenți în științe.",
+    },
+
+    tiles: {
+      location: "College Station, TX",
+      photoCaption: "CERN · Geneva",
+      research: { label: "Cercetare", title: "Fizică teoretică", topics: ["Teoria cuantică a câmpurilor", "Gravitație", "Simetrie"] },
+      questions: { label: "Întrebări la care mă gândesc" },
+      art: { label: "Muzică & teatru", title: "Chitară · Scenă" },
+      mentorship: { label: "Mentorat", title: "Predare și mentorat în știință" },
+      cv: { label: "CV", title: "Educație & experiență" },
+      contact: { label: "Contact", timeLabel: "Ora locală" },
+    },
+
+    cards: [
+      {
+        target: "research",
+        title: "Cercetare",
+        line: "Teorie și experiență de laborator.",
+        media: { type: "topics", items: ["Teoria cuantică a câmpurilor", "Gravitație", "Simetrie"] },
+      },
+      {
+        target: "questions",
+        title: "Întrebări",
+        line: "Probleme deschise la care îmi place să mă gândesc.",
+        media: { type: "diagram", motif: "emergence" },
+      },
+      {
+        target: "art",
+        title: "Muzică & teatru",
+        line: "Chitară clasică și actorie.",
+        media: { type: "image", src: "assets/art-guitar.jpg", alt: "Ionela cântând la chitară", focus: "50% 78%" },
+      },
+      {
+        target: "mentorship",
+        title: "Mentorat",
+        line: "Predare și mentorat pentru elevi și studenți în știință.",
+        media: { type: "image", src: "assets/moldova-crop.jpg", alt: "Ionela cu drapelul Moldovei", focus: "50% 30%" },
+      },
+      {
+        target: "cv",
+        title: "CV",
+        line: "Educație, cercetare, distincții, competențe.",
+        media: { type: "list" },
+      },
+    ],
+
+    research: {
+      kicker: "Cercetare",
+      heading: "Cercetare",
+      intro:
+        "Lucrez în fizică teoretică, cu interes pentru teoria cuantică a câmpurilor și gravitație. Cercetarea mea anterioară a fost în mare parte computațională și experimentală.",
+      videoAlt: "Ionela scriind pe tablă",
+      journeyTitle: "Cronologie",
+      groups: [
+        {
+          title: "Teorie",
+          items: [
+            {
+              year: "2025",
+              category: "KU Leuven",
+              title: "Cursuri postuniversitare în fizică teoretică",
+              summary: "Teoria cuantică a câmpurilor, teorii de etalonare și Modelul Standard, renormalizare și ruperea simetriei.",
+            },
+            {
+              year: "2022–24",
+              category: "St. Olaf College",
+              title: "Modele teoretice în biofizică și acustică",
+              summary: "Am analizat ipoteza triplet–singlet a magnetorecepției la cintezele zebră și am construit un model Lagrangian de oscilatori cuplați pentru urechea insectei Ormia.",
+            },
+          ],
+        },
+        {
+          title: "Cercetare anterioară · computațională și experimentală",
+          items: [
+            {
+              year: "2025",
+              category: "Fermilab · Centrul SQMS",
+              title: "Simulare circuit-QED a unui sistem niobat de litiu – cavitate RF",
+              summary: "Modelarea unui sistem hibrid pentru transducție cuantică.",
+            },
+            {
+              year: "2025–26",
+              category: "Northwestern University",
+              title: "Transport termic criogenic 3ω și fizică Kondo în niobat de litiu",
+              summary: "Microfabricare și măsurători termice la temperaturi joase prin metoda 3ω.",
+            },
+            {
+              year: "2023",
+              category: "University of Rochester",
+              title: "Depunere de straturi atomice pentru qubiți supraconductori",
+              summary: "Integrarea și automatizarea unui sistem ALD în MATLAB pentru fabricarea qubiților.",
+            },
+            {
+              year: "2022–24",
+              category: "St. Olaf College",
+              title: "Un radiotelescop accesibil de 1,42 GHz pentru linia hidrogenului",
+              summary: "Construit într-o echipă mică, ca resursă didactică pentru studenți.",
+            },
+          ],
+        },
+      ],
+    },
+    institutions: INSTITUTIONS_RO,
+
+    questions: {
+      kicker: "Întrebări",
+      heading: "Întrebări",
+      intro: "Întrebările deschise care mă interesează cel mai mult.",
+      items: [
+        {
+          tag: "Spațiu-timp emergent",
+          motif: "emergence",
+          question: "Este spațiu-timpul fundamental?",
+          short: "Dualitățile holografice sugerează că geometria spațiu-timpului poate emerge din corelațiile cuantice ale unui sistem fără gravitație.",
+        },
+        {
+          tag: "Găuri negre",
+          motif: "horizon",
+          question: "Se pierde informația în evaporarea găurilor negre?",
+          short: "Răspunsul este un test clar al felului în care gravitația și mecanica cuantică se potrivesc.",
+        },
+        {
+          tag: "Timp",
+          motif: "time",
+          question: "De ce are timpul o direcție?",
+          short: "Legile microscopice sunt aproape simetrice în timp, totuși entropia crește. Asimetria pare să provină dintr-un univers timpuriu cu entropie scăzută.",
+        },
+        {
+          tag: "Simetrie",
+          motif: "symmetry",
+          question: "Ce leagă supraconductorii de mecanismul Higgs?",
+          short: "Ruperea spontană a simetriei leagă fizica materiei condensate de fizica particulelor într-un mod surprinzător de direct.",
+        },
+        {
+          tag: "Acces",
+          motif: "humanity",
+          question: "Cine ajunge să facă fizică?",
+          short: "Accesul la știință depinde încă prea mult de locul în care crești și de gen. De aceea fac mentorat.",
+        },
+      ],
+    },
+
+    art: {
+      kicker: "Artă",
+      heading: "Muzică &amp; teatru",
+      text: "În afara laboratorului: zece ani de chitară clasică și cinci ani de teatru.",
+      items: [
+        { image: "assets/guitar-crop.jpg", focus: "45% 50%", captionTop: true, duration: "10 ani", title: "Chitară", line: "Clasică și acustică.", alt: "Ionela cântând la chitară clasică pe un câmp" },
+        { image: "assets/art-theater.jpg", focus: "50% 35%", duration: "5 ani", title: "Teatru", line: "Actorie.", alt: "Ionela pe scenă, în lumina reflectorului" },
+      ],
+    },
+
+    mentorship: {
+      kicker: "Mentorat",
+      heading: "Mentorat",
+      lead: "Prima din familia mea care a urmat studii superioare.",
+      countries: ["Moldova", "Bosnia și Herțegovina", "Elveția", "Belgia", "Statele Unite"],
+      teachingTitle: "Predare & mentorat global",
+      teachingParagraph:
+        "Predarea este unul dintre lucrurile pe care le iubesc cel mai mult — iar pe măsură ce acumulez experiență ca cercetătoare, îmi doresc să fiu mentor pentru elevii și studenții pasionați de știință. În prezent, efortul meu principal este mentoratul fetelor din Afganistan prin Fundația HAQ, iar în viitor îmi doresc să extind această rețea de mentorat în întreaga lume, pentru a da mai departe valorile UWC ale păcii, curiozității și șanselor egale prin educație.",
+      image: "assets/moldova-crop.jpg",
+      alt: "Ionela ținând drapelul Republicii Moldova",
+      badge: "Moldova",
+      historyTitle: "Predare & implicare",
+      items: [
+        { year: "2026–", category: "Fundația HAQ", title: "Mentorat în matematică și fizică pentru fete din Afganistan", summary: "Sprijin pentru educația fetelor într-un context în care școala le este restricționată." },
+        { year: "2021–22", category: "Breakthrough Miami", title: "Profesoară de fizică", summary: "Fizică prin investigație pentru elevi din comunități defavorizate." },
+        { year: "2020–24", category: "St. Olaf · TEAM-UP & SWiPE", title: "Asistentă de astronomie & matematică · Femei în fizică", summary: "Observații astronomice, seminarii de calcul, panel cu absolvenți, evenimente." },
+        { year: "2017–20", category: "UWC Mostar · Fundația Pestalozzi", title: "Mentor între colegi & ateliere de echitate de gen", summary: "Am mentorat 15 fete în primul an IB; atelier pentru 50 de elevi în Florești, Moldova." },
+      ],
+    },
+
+    cv: {
+      kicker: "CV",
+      heading: "Curriculum vitae",
+      downloadLabel: "Solicită PDF",
+      downloadHref: "mailto:ionela@tamu.edu?subject=Solicitare%20CV",
+      sections: [
+        {
+          title: "Educație",
+          entries: [
+            { period: "2026 –", role: "Doctorat în fizică", place: "Texas A&M University" },
+            { period: "2025", role: "Cursuri postuniversitare, fizică teoretică", place: "KU Leuven" },
+            { period: "2024", role: "Licență în fizică cu distincție", place: "St. Olaf College" },
+            { period: "2020", role: "Diplomă bilingvă IB", place: "UWC Mostar" },
+          ],
+        },
+        {
+          title: "Cercetare",
+          entries: [
+            { period: "2025 – 26", role: "Quantum Computing Scholar", place: "Northwestern University" },
+            { period: "2025", role: "Stagiară, Centrul SQMS", place: "Fermilab" },
+            { period: "2023", role: "Cercetătoare în calcul cuantic", place: "University of Rochester" },
+            { period: "2022 – 24", role: "Cercetătoare în fizică", place: "St. Olaf College" },
+          ],
+        },
+        {
+          title: "Distincții",
+          entries: [
+            { period: "2025", role: "Premiul pentru cel mai bun poster", place: "Fermilab Quantum Universe Symposium" },
+            { period: "2025", role: "Global Quantum Leap Program", place: "Fermilab & Northwestern" },
+            { period: "2020 – 24", role: "Bursă UWC", place: "St. Olaf College" },
+            { period: "2023", role: "Bursa de cercetare Steen", place: "St. Olaf College" },
+            { period: "2023", role: "Johnson & Johnson Innovation Award", place: "" },
+          ],
+        },
+        {
+          title: "Competențe",
+          entries: [
+            { period: "Teorie", role: "QFT, teorii de etalonare, grupul de renormalizare, fizică Kondo", place: "" },
+            { period: "Laborator", role: "Cameră curată, fotolitografie, filme subțiri, criogenie", place: "" },
+            { period: "Instrumente", role: "Python / QuTiP, MATLAB, ANSYS", place: "" },
+            { period: "Limbi", role: "Română (nativă), rusă, engleză", place: "" },
+          ],
+        },
+      ],
+    },
+
+    contact: {
+      kicker: "Contact",
+      heading: "Contact",
+      text: "Pentru cercetare, mentorat sau colaborare.",
+      email: "ionela@tamu.edu",
+      secondaryEmail: "ipopa.research@gmail.com",
+      affiliation: "Departamentul de Fizică · Texas A&M University · College Station, TX",
+    },
+
+    socials: SOCIALS,
+  },
+};

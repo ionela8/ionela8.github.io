@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ionela Popa — Physics · Texas A&amp;M University</title>
+  <meta name="description" content="Ionela Popa — PhD student in theoretical physics at Texas A&M University." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#home" class="site-wordmark" data-nav="home"><span class="wordmark-dot" aria-hidden="true"></span>Ionela Popa</a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#research" class="nav-link" data-nav="research" data-nav-label="research">Research</a>
+        <a href="#questions" class="nav-link" data-nav="questions" data-nav-label="questions">Questions</a>
+        <a href="#art" class="nav-link" data-nav="art" data-nav-label="art">Art</a>
+        <a href="#mentorship" class="nav-link" data-nav="mentorship" data-nav-label="mentorship">Mentorship</a>
+        <a href="#cv" class="nav-link" data-nav="cv" data-nav-label="cv">CV</a>
+        <a href="#contact" class="nav-link" data-nav="contact" data-nav-label="contact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ro">RO</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="hamburger" id="menu-toggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="#research" class="mobile-nav-link" data-nav="research" data-nav-label="research">Research</a>
+      <a href="#questions" class="mobile-nav-link" data-nav="questions" data-nav-label="questions">Questions</a>
+      <a href="#art" class="mobile-nav-link" data-nav="art" data-nav-label="art">Art</a>
+      <a href="#mentorship" class="mobile-nav-link" data-nav="mentorship" data-nav-label="mentorship">Mentorship</a>
+      <a href="#cv" class="mobile-nav-link" data-nav="cv" data-nav-label="cv">CV</a>
+      <a href="#contact" class="mobile-nav-link" data-nav="contact" data-nav-label="contact">Contact</a>
+    </nav>
+  </div>
+
+  <main id="site-main">
+    <!-- ============ HOME — tile grid ============ -->
+    <div class="view" id="view-home" data-view="home">
+      <section class="bento container">
+        <div class="tile tile-intro">
+          <p class="label label--dot" id="hero-eyebrow"></p>
+          <h1 class="hero-name"><span id="hero-name-1">Ionela</span> <span id="hero-name-2">Popa</span></h1>
+          <p class="hero-tagline" id="hero-tagline"></p>
+          <p class="hero-intro" id="hero-intro"></p>
+        </div>
+
+        <figure class="tile tile-portrait">
+          <img id="portrait-img" src="assets/portrait.jpg" alt="Ionela Popa" decoding="async" />
+          <figcaption class="chip chip--glass" id="portrait-chip">CERN · Geneva</figcaption>
+        </figure>
+
+        <a href="#research" class="tile tile-link tile-research" data-nav="research">
+          <div class="tile-head"><span class="label" id="t-research-label">Research</span><span class="tile-arrow" aria-hidden="true">↗</span></div>
+          <h2 class="tile-title" id="t-research-title"></h2>
+          <ul class="chips" id="t-research-topics"></ul>
+        </a>
+
+        <a href="#questions" class="tile tile-link tile-questions" data-nav="questions">
+          <div class="tile-head"><span class="label" id="t-questions-label">Questions</span><span class="tile-arrow" aria-hidden="true">↗</span></div>
+          <p class="rotating-q" id="t-questions-text" aria-live="polite"></p>
+          <div class="q-dots" id="t-questions-dots" aria-hidden="true"></div>
+        </a>
+
+        <a href="#art" class="tile tile-link tile-photo tile-art" data-nav="art">
+          <img src="assets/guitar-crop.jpg" alt="" loading="lazy" decoding="async" style="object-position: 50% 82%" />
+          <div class="photo-caption">
+            <span class="label label--light" id="t-art-label"></span>
+            <span class="tile-title tile-title--light" id="t-art-title"></span>
+          </div>
+          <span class="tile-arrow tile-arrow--light" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="#mentorship" class="tile tile-link tile-photo tile-mentor" data-nav="mentorship">
+          <img src="assets/moldova-crop.jpg" alt="" loading="lazy" decoding="async" style="object-position: 50% 6%" />
+          <div class="photo-caption">
+            <span class="label label--light" id="t-mentor-label"></span>
+            <span class="tile-title tile-title--light" id="t-mentor-title"></span>
+          </div>
+          <span class="tile-arrow tile-arrow--light" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="#cv" class="tile tile-link tile-cv" data-nav="cv">
+          <div class="tile-head"><span class="label" id="t-cv-label">CV</span><span class="tile-arrow" aria-hidden="true">↗</span></div>
+          <ul class="mini-list" id="t-cv-list"></ul>
+        </a>
+
+        <a href="#contact" class="tile tile-link tile-contact" data-nav="contact">
+          <div class="tile-head"><span class="label label--light" id="t-contact-label">Contact</span><span class="tile-arrow tile-arrow--light" aria-hidden="true">↗</span></div>
+          <div class="contact-tile-body">
+            <span class="clock" id="t-clock">--:--</span>
+            <span class="clock-label" id="t-clock-label"></span>
+            <span class="contact-tile-email" id="t-contact-email"></span>
+          </div>
+        </a>
+      </section>
+    </div>
+
+    <!-- ============ RESEARCH ============ -->
+    <div class="view" id="view-research" data-view="research" hidden>
+      <section class="page container">
+        <a href="#home" class="back-link" data-nav="home" data-ui="back">← Home</a>
+        <header class="page-head">
+          <p class="label label--dot" id="research-kicker"></p>
+          <h1 class="page-title" id="research-title"></h1>
+          <p class="page-intro" id="research-intro"></p>
+        </header>
+        <div id="research-list"></div>
+        <div class="block">
+          <p class="label" id="journey-title"></p>
+          <div id="journey"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ QUESTIONS ============ -->
+    <div class="view" id="view-questions" data-view="questions" hidden>
+      <section class="page container">
+        <a href="#home" class="back-link" data-nav="home" data-ui="back">← Home</a>
+        <header class="page-head">
+          <p class="label label--dot" id="questions-kicker"></p>
+          <h1 class="page-title" id="questions-title"></h1>
+          <p class="page-intro" id="questions-intro"></p>
+        </header>
+        <div class="q-grid" id="q-grid"></div>
+      </section>
+    </div>
+
+    <!-- ============ ART ============ -->
+    <div class="view" id="view-art" data-view="art" hidden>
+      <section class="page container">
+        <a href="#home" class="back-link" data-nav="home" data-ui="back">← Home</a>
+        <header class="page-head">
+          <p class="label label--dot" id="art-kicker"></p>
+          <h1 class="page-title" id="art-title"></h1>
+          <p class="page-intro" id="art-text"></p>
+        </header>
+        <div class="gallery" id="art-gallery"></div>
+      </section>
+    </div>
+
+    <!-- ============ MENTORSHIP ============ -->
+    <div class="view" id="view-mentorship" data-view="mentorship" hidden>
+      <section class="page container">
+        <a href="#home" class="back-link" data-nav="home" data-ui="back">← Home</a>
+        <div class="split">
+          <figure class="split-media">
+            <img id="mentor-img" src="assets/moldova-crop.jpg" alt="" loading="lazy" decoding="async" />
+            <span class="chip chip--glass" id="mentor-badge"></span>
+          </figure>
+          <div class="split-body">
+            <p class="label label--dot" id="mentor-kicker"></p>
+            <h1 class="page-title" id="mentor-title"></h1>
+            <p class="page-intro" id="mentor-lead"></p>
+            <ul class="route" id="mentor-route"></ul>
+            <div class="note">
+              <p class="label" id="mentor-teaching-title"></p>
+              <p class="note-body" id="mentor-teaching-body"></p>
+            </div>
+          </div>
+        </div>
+        <div class="block">
+          <p class="label" id="mentor-history-title"></p>
+          <div class="card-grid" id="mentor-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CV ============ -->
+    <div class="view" id="view-cv" data-view="cv" hidden>
+      <section class="page container">
+        <a href="#home" class="back-link" data-nav="home" data-ui="back">← Home</a>
+        <header class="page-head page-head--row">
+          <div>
+            <p class="label label--dot" id="cv-kicker"></p>
+            <h1 class="page-title" id="cv-title"></h1>
+          </div>
+          <a href="mailto:ionela@tamu.edu" class="btn" id="cv-download">Request PDF</a>
+        </header>
+        <div class="cv-grid" id="cv-sections"></div>
+      </section>
+    </div>
+
+    <!-- ============ CONTACT ============ -->
+    <div class="view" id="view-contact" data-view="contact" hidden>
+      <section class="page container">
+        <a href="#home" class="back-link" data-nav="home" data-ui="back">← Home</a>
+        <div class="contact-card">
+          <p class="label label--light" id="contact-kicker"></p>
+          <h1 class="contact-title" id="contact-title"></h1>
+          <p class="contact-text" id="contact-text"></p>
+          <a class="contact-email" id="contact-email" href="mailto:ionela@tamu.edu">ionela@tamu.edu</a>
+          <a class="contact-secondary" id="contact-secondary" href="mailto:ipopa.research@gmail.com">ipopa.research@gmail.com</a>
+          <p class="contact-affiliation" id="contact-affiliation"></p>
+          <div class="social-bar social-bar--light" id="contact-socials"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <p class="footer-note" id="footer-note"></p>
+      <div class="social-bar" id="social-bar" aria-label="Social links"></div>
+    </div>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
