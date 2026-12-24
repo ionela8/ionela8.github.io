@@ -25,7 +25,7 @@ const INSTITUTIONS_RO = [
 
 const SOCIALS = [
   { name: "Email", href: "mailto:ionela@tamu.edu", icon: "email" },
-  { name: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/popajoan", icon: "linkedin" },
   { name: "Google Scholar", href: "https://scholar.google.com", icon: "scholar" },
   { name: "Instagram", href: "https://instagram.com", icon: "instagram" },
 ];
