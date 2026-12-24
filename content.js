@@ -289,7 +289,7 @@ window.SITE_LOCALES = {
             { period: "2025", role: "Global Quantum Leap Program", place: "Fermilab & Northwestern", logo: "assets/logos/northwestern.png" },
             { period: "2020 – 24", role: "UWC scholarship", place: "St. Olaf College", logo: "assets/logos/uwc.png" },
             { period: "2023", role: "Steen Research Fellowship", place: "St. Olaf College", logo: "assets/logos/stolaf.png" },
-            { period: "2023", role: "Johnson & Johnson Innovation Award", place: "" },
+            { period: "2023", role: "Johnson & Johnson Innovation Award", place: "St. Olaf College", logo: "assets/logos/stolaf.png" },
           ],
         },
         {
@@ -574,7 +574,7 @@ window.SITE_LOCALES = {
             { period: "2025", role: "Global Quantum Leap Program", place: "Fermilab & Northwestern", logo: "assets/logos/northwestern.png" },
             { period: "2020 – 24", role: "Bursă UWC", place: "St. Olaf College", logo: "assets/logos/uwc.png" },
             { period: "2023", role: "Bursa de cercetare Steen", place: "St. Olaf College", logo: "assets/logos/stolaf.png" },
-            { period: "2023", role: "Johnson & Johnson Innovation Award", place: "" },
+            { period: "2023", role: "Johnson & Johnson Innovation Award", place: "St. Olaf College", logo: "assets/logos/stolaf.png" },
           ],
         },
         {
