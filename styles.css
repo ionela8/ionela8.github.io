@@ -2401,3 +2401,32 @@ body {
   max-height: 36px;
   max-width: 36px;
 }
+
+/* Place Texas A&M seal right next to slightly larger bio eyebrow at matching size */
+.intro-top {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+#hero-eyebrow {
+  font-size: 1.12rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+.intro-seal {
+  width: 24px;
+  height: 24px;
+  opacity: 0.95;
+}
+
+@media (max-width: 520px) {
+  #hero-eyebrow {
+    font-size: 1rem;
+  }
+
+  .intro-seal {
+    width: 21px;
+    height: 21px;
+  }
+}
