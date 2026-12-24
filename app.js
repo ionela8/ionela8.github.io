@@ -99,47 +99,34 @@
     } catch (_) {}
   }
 
-  /* ---------- Single-axis historical chronological arrow ---------- */
+  /* ---------- Simplified single-axis chronological arrow with official PNG logos ---------- */
   function renderTimeline(C) {
     const items = C.institutions;
-    const min = 2018;
-    const max = 2027.35;
-    const now = new Date();
-    const nowY = Math.min(2027.15, now.getFullYear() + now.getMonth() / 12);
-    const pct = (y) => ((y - min) / (max - min)) * 100;
 
-    // Placement geometry along the single arrow:
-    // Study sits cleanly ABOVE the arrow (ink); Research sits cleanly BELOW (maroon), showing overlaps directly on the axis.
+    // Airy, non-crowded chronological positions (Study on one clean level above, Research on one clean level below)
     const layout = [
-      { side: "top", tier: 0, align: "start" },    // UWC Mostar (2018–20)
-      { side: "top", tier: 0, align: "center" },   // St. Olaf College (2020–24)
-      { side: "bottom", tier: 0, align: "center" },// University of Rochester (2023, overlapping St. Olaf!)
-      { side: "top", tier: 1, align: "center" },   // KU Leuven (2025)
-      { side: "bottom", tier: 0, align: "end", anchor: "start" },   // Fermilab (Sep–Dec 2025, stem clear of 2026 tick)
-      { side: "bottom", tier: 1, align: "end" },   // Northwestern (2025–26)
-      { side: "top", tier: 0, align: "end" },      // Texas A&M (2026–)
+      { side: "top", x: 10, span: [6, 17] },     // UWC Mostar (2018–20)
+      { side: "top", x: 35, span: [23, 47] },    // St. Olaf College (2020–24)
+      { side: "bottom", x: 39, span: [36, 42] }, // University of Rochester (2023 — overlapping St. Olaf!)
+      { side: "top", x: 60, span: [56, 64] },    // KU Leuven (2025)
+      { side: "bottom", x: 67, span: [65, 71] }, // Fermilab (2025)
+      { side: "bottom", x: 82, span: [70, 84] }, // Northwestern (2025–26)
+      { side: "top", x: 92, span: [88, 96] },    // Texas A&M (2026–)
     ];
 
     let spans = "";
     let callouts = "";
 
     items.forEach((item, k) => {
-      const cfg = layout[k] || { side: item.type === "research" ? "bottom" : "top", tier: 0, align: "center" };
-      const end = item.end == null ? nowY : item.end;
-      const x1 = pct(item.start);
-      const x2 = pct(end);
-      const w = Math.max(x2 - x1, 0.9);
-      const mid = x1 + w / 2;
-      const anchorMode = cfg.anchor || cfg.align;
-      const anchorX = anchorMode === "start" ? x1 : anchorMode === "end" ? x2 : mid;
+      const cfg = layout[k] || { side: item.type === "research" ? "bottom" : "top", x: 50, span: [48, 52] };
       const isCurrent = item.end == null;
+      const x1 = cfg.span[0];
+      const w = Math.max(cfg.span[1] - cfg.span[0], 2);
 
-      // Overlapping highlight segment directly hugging the single axis
       spans += `<span class="ax-span ax-span--${item.type}${isCurrent ? " is-current" : ""}" style="left:${x1}%;width:${w}%"></span>`;
 
-      // Callout stem + official PNG logo & location/years above (Study) or below (Research) the arrow
       callouts += `
-        <div class="ax-node ax-node--${cfg.side} ax-node--${item.type} ax-tier-${cfg.tier} ax-align-${cfg.align}${isCurrent ? " is-current" : ""}" style="left:${anchorX}%" title="${item.name} — ${item.meta}">
+        <div class="ax-node ax-node--${cfg.side} ax-node--${item.type}${isCurrent ? " is-current" : ""}" style="left:${cfg.x}%" title="${item.name} — ${item.meta}">
           <span class="ax-dot"></span>
           <span class="ax-stem"></span>
           <span class="ax-label">
@@ -148,11 +135,6 @@
           </span>
         </div>`;
     });
-
-    let ticks = "";
-    for (let y = 2018; y <= 2027; y++) {
-      ticks += `<span class="ax-tick" style="left:${pct(y)}%"><span>${y}</span></span>`;
-    }
 
     $("journey").innerHTML = `
       <div class="ax-legend">
@@ -163,7 +145,6 @@
         <div class="ax">
           <div class="ax-line" aria-hidden="true"></div>
           ${spans}
-          <div class="ax-ticks">${ticks}</div>
           ${callouts}
         </div>
       </div>`;

@@ -2378,3 +2378,26 @@ body {
   border-radius: 50%;
   padding: 3px;
 }
+
+/* Simplified, airy 1-level-above / 1-level-below chronological arrow */
+.ax {
+  height: 230px;
+  min-width: 880px;
+  margin: 0 36px;
+}
+
+.ax-node--top .ax-stem { bottom: 5px; height: 26px; }
+.ax-node--bottom .ax-stem { top: 5px; height: 26px; }
+
+.ax-node--top .ax-label { bottom: 38px; left: 0; transform: translateX(-50%); align-items: center; text-align: center; }
+.ax-node--bottom .ax-label { top: 38px; left: 0; transform: translateX(-50%); align-items: center; text-align: center; }
+
+.ax-logo {
+  max-height: 26px;
+  max-width: 112px;
+}
+
+.ax-logo--seal {
+  max-height: 36px;
+  max-width: 36px;
+}
