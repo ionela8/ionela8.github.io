@@ -2435,3 +2435,26 @@ body {
 .hero-name {
   font-size: clamp(2.55rem, 4.6vw, 4.25rem);
 }
+
+/* Bring small borderless mesh black hole right beside the Questions heading */
+.q-head-split {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.q-head-split .page-head {
+  flex: 0 1 auto;
+  max-width: 440px;
+}
+
+.q-head-split .page-title {
+  margin-top: 0;
+}
+
+.mesh-frame {
+  width: 200px;
+  flex-shrink: 0;
+}
