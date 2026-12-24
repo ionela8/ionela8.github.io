@@ -8,15 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a href="#home" class="site-wordmark site-wordmark--sig" data-nav="home" aria-label="Ionela Popa">
-        <img class="header-signature" src="assets/signature.png" alt="Ionela Popa" decoding="async" />
-      </a>
+      <a href="#home" class="site-wordmark" data-nav="home"><span class="wordmark-dot" aria-hidden="true"></span>Ionela <em>Popa</em></a>
 
       <nav class="desktop-nav" aria-label="Primary">
         <a href="#research" class="nav-link" data-nav="research" data-nav-label="research">Research</a>
@@ -62,7 +60,11 @@
             <p class="label label--dot" id="hero-eyebrow"></p>
             <img class="intro-seal" src="assets/logos/tamu.png" alt="Texas A&M University seal" decoding="async" />
           </div>
-          <h1 class="hero-tagline hero-tagline--lead" id="hero-tagline"></h1>
+          <h1 class="hero-name hero-name--sig">
+            <img class="hero-signature" src="assets/signature.png" alt="Ionela Popa" decoding="async" />
+            <span class="sr-only"><span id="hero-name-1">Ionela</span> <span id="hero-name-2">Popa</span></span>
+          </h1>
+          <p class="hero-tagline" id="hero-tagline"></p>
           <p class="hero-intro" id="hero-intro"></p>
         </div>
 
@@ -230,7 +232,7 @@
     </div>
   </footer>
 
-  <script src="content.js?v=19"></script>
-  <script src="app.js?v=19"></script>
+  <script src="content.js?v=18"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>
