@@ -227,12 +227,14 @@
     $("art-gallery").innerHTML = C.art.items
       .map(
         (it, i) => `
-        <figure class="g-tile g-tile--${i}">
-          <img src="${it.image}" alt="${it.alt}" loading="lazy" decoding="async" style="object-position:${it.focus}" />
-          <figcaption class="photo-caption">
-            <span class="label label--light">${it.duration}</span>
-            <span class="tile-title tile-title--light">${it.title}</span>
-            <span class="photo-line">${it.line}</span>
+        <figure class="g-card g-card--${i}">
+          <div class="g-media">
+            <img src="${it.image}" alt="${it.alt}" loading="lazy" decoding="async" style="object-position:${it.focus}" />
+          </div>
+          <figcaption class="g-body">
+            <span class="label">${it.duration}</span>
+            <h2 class="g-title">${it.title}</h2>
+            <p class="g-line">${it.line}</p>
           </figcaption>
         </figure>`
       )

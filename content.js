@@ -211,10 +211,24 @@ window.SITE_LOCALES = {
     art: {
       kicker: "Art",
       heading: "Music &amp; theater",
-      text: "Outside the lab: classical guitar for ten years and theater for five.",
+      text: "Music and theater have shaped how I think about physics—one through sound and vibration, the other through self-contained worlds.",
       items: [
-        { image: "assets/guitar-crop.jpg", focus: "45% 50%", captionTop: true, duration: "10 years", title: "Guitar", line: "Classical and acoustic.", alt: "Ionela playing classical guitar in an open field" },
-        { image: "assets/art-theater.jpg", focus: "50% 35%", duration: "5 years", title: "Theater", line: "Stage acting.", alt: "Ionela performing on stage under a spotlight" },
+        {
+          image: "assets/guitar-crop.jpg",
+          focus: "45% 50%",
+          duration: "UWC & St. Olaf · 5 years",
+          title: "Guitar",
+          line: "During my time at UWC and St. Olaf, I practiced guitar for five years. Playing gave me a direct way to approach sound and its relationship with nature—and a different perspective on physical vibrations.",
+          alt: "Ionela playing classical guitar in an open field",
+        },
+        {
+          image: "assets/art-theater.jpg",
+          focus: "50% 35%",
+          duration: "IB Theater · UWC Mostar",
+          title: "Theater",
+          line: "Studying theater in the IB taught me that each play is its own world, governed by its own internal logic—much like a physical theory.",
+          alt: "Ionela performing on stage under a spotlight",
+        },
       ],
     },
 
@@ -476,10 +490,24 @@ window.SITE_LOCALES = {
     art: {
       kicker: "Artă",
       heading: "Muzică &amp; teatru",
-      text: "În afara laboratorului: zece ani de chitară clasică și cinci ani de teatru.",
+      text: "Muzica și teatrul mi-au modelat felul de a gândi fizica — una prin sunet și vibrație, celălalt prin lumi cu reguli proprii.",
       items: [
-        { image: "assets/guitar-crop.jpg", focus: "45% 50%", captionTop: true, duration: "10 ani", title: "Chitară", line: "Clasică și acustică.", alt: "Ionela cântând la chitară clasică pe un câmp" },
-        { image: "assets/art-theater.jpg", focus: "50% 35%", duration: "5 ani", title: "Teatru", line: "Actorie.", alt: "Ionela pe scenă, în lumina reflectorului" },
+        {
+          image: "assets/guitar-crop.jpg",
+          focus: "45% 50%",
+          duration: "UWC & St. Olaf · 5 ani",
+          title: "Chitară",
+          line: "În perioada de la UWC și St. Olaf am studiat chitara timp de cinci ani. Cântatul mi-a oferit o cale directă de a înțelege sunetul și legătura lui cu natura — și o perspectivă diferită asupra vibrațiilor fizice.",
+          alt: "Ionela cântând la chitară clasică pe un câmp",
+        },
+        {
+          image: "assets/art-theater.jpg",
+          focus: "50% 35%",
+          duration: "Teatru IB · UWC Mostar",
+          title: "Teatru",
+          line: "Studiind teatrul în programul IB, am învățat că fiecare piesă este propria sa lume, guvernată de o logică internă proprie — într-un mod asemănător teoriilor fizice.",
+          alt: "Ionela pe scenă, în lumina reflectorului",
+        },
       ],
     },
 
