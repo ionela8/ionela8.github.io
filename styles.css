@@ -2266,7 +2266,7 @@ body {
 
 /* Official institutional PNG logos on the CV page */
 .cv-list li.cv-has-logo {
-  grid-template-columns: 92px 1fr 78px;
+  grid-template-columns: 92px 1fr 112px;
   align-items: center;
 }
 
@@ -2278,7 +2278,7 @@ body {
 }
 
 .cv-logo img {
-  max-width: 74px;
+  max-width: 108px;
   max-height: 28px;
   width: auto;
   height: auto;
