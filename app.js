@@ -115,7 +115,7 @@
       { side: "top", tier: 0, align: "center" },   // St. Olaf College (2020–24)
       { side: "bottom", tier: 0, align: "center" },// University of Rochester (2023, overlapping St. Olaf!)
       { side: "top", tier: 1, align: "center" },   // KU Leuven (2025)
-      { side: "bottom", tier: 0, align: "end" },   // Fermilab (2025)
+      { side: "bottom", tier: 0, align: "end", anchor: "start" },   // Fermilab (Sep–Dec 2025, stem clear of 2026 tick)
       { side: "bottom", tier: 1, align: "end" },   // Northwestern (2025–26)
       { side: "top", tier: 0, align: "end" },      // Texas A&M (2026–)
     ];
@@ -130,7 +130,8 @@
       const x2 = pct(end);
       const w = Math.max(x2 - x1, 0.9);
       const mid = x1 + w / 2;
-      const anchorX = cfg.align === "start" ? x1 : cfg.align === "end" ? x2 : mid;
+      const anchorMode = cfg.anchor || cfg.align;
+      const anchorX = anchorMode === "start" ? x1 : anchorMode === "end" ? x2 : mid;
       const isCurrent = item.end == null;
 
       // Overlapping highlight segment directly hugging the single axis
