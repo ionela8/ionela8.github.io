@@ -235,7 +235,6 @@ window.SITE_LOCALES = {
     mentorship: {
       kicker: "Mentorship",
       heading: "Mentorship",
-      lead: "First in my family to pursue higher education.",
       countries: [
         { code: "md", name: "Moldova" },
         { code: "ba", name: "Bosnia & Herzegovina" },
@@ -520,7 +519,6 @@ window.SITE_LOCALES = {
     mentorship: {
       kicker: "Mentorat",
       heading: "Mentorat",
-      lead: "Prima din familia mea care a urmat studii superioare.",
       countries: [
         { code: "md", name: "Moldova" },
         { code: "ba", name: "Bosnia și Herțegovina" },
