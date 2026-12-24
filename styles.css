@@ -1978,3 +1978,40 @@ body {
   line-height: 1.65;
   color: var(--ink-2);
 }
+
+/* Questions page header + 3D wireframe mesh black hole */
+.q-head-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 460px);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+}
+
+.mesh-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--tile);
+  overflow: hidden;
+  cursor: grab;
+}
+
+.mesh-frame canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .q-head-split {
+    grid-template-columns: 1fr;
+  }
+
+  .mesh-frame {
+    aspect-ratio: 16 / 9.5;
+  }
+}

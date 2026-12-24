@@ -134,11 +134,16 @@
     <div class="view" id="view-questions" data-view="questions" hidden>
       <section class="page container">
         <a href="#home" class="back-link" data-nav="home" data-ui="back">← Home</a>
-        <header class="page-head">
-          <p class="label label--dot" id="questions-kicker"></p>
-          <h1 class="page-title" id="questions-title"></h1>
-          <p class="page-intro" id="questions-intro"></p>
-        </header>
+        <div class="q-head-split">
+          <header class="page-head">
+            <p class="label label--dot" id="questions-kicker"></p>
+            <h1 class="page-title" id="questions-title"></h1>
+            <p class="page-intro" id="questions-intro"></p>
+          </header>
+          <div class="mesh-frame" id="mesh-frame" aria-hidden="true">
+            <canvas id="bh-mesh-canvas"></canvas>
+          </div>
+        </div>
         <div class="q-grid" id="q-grid"></div>
       </section>
     </div>

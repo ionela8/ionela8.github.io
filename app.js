@@ -316,6 +316,9 @@
     });
     document.body.dataset.view = target;
     window.scrollTo({ top: 0, behavior: "instant" });
+    if (target === "questions" && window.bhMeshResize) {
+      requestAnimationFrame(window.bhMeshResize);
+    }
     return target;
   }
 
@@ -384,10 +387,207 @@
     onScroll();
   }
 
+  /* ---------- 3D Wireframe Mesh Black Hole (Questions page) ---------- */
+  function setupBlackHoleMesh() {
+    const canvas = $("bh-mesh-canvas");
+    const frame = $("mesh-frame");
+    if (!canvas || !frame) return;
+    const ctx = canvas.getContext("2d");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let t = 0;
+    let last = performance.now();
+    const tilt = { pitch: 0.62, tPitch: 0.62, yaw: 0, tYaw: 0 };
+
+    function resize() {
+      const r = frame.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      width = r.width;
+      height = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+    }
+    window.bhMeshResize = resize;
+    window.addEventListener("resize", resize);
+    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(frame);
+
+    frame.addEventListener("pointermove", (e) => {
+      const r = frame.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      tilt.tPitch = 0.62 + ny * 0.32;
+      tilt.tYaw = nx * 0.45;
+    });
+    frame.addEventListener("pointerleave", () => {
+      tilt.tPitch = 0.62;
+      tilt.tYaw = 0;
+    });
+
+    function project(x, y, z, scale) {
+      // Yaw around vertical Z axis, then pitch around X axis
+      const cy = Math.cos(tilt.yaw);
+      const sy = Math.sin(tilt.yaw);
+      const x1 = x * cy - y * sy;
+      const y1 = x * sy + y * cy;
+
+      const cp = Math.cos(tilt.pitch);
+      const sp = Math.sin(tilt.pitch);
+      const y2 = y1 * cp - z * sp;
+      const z2 = y1 * sp + z * cp;
+
+      const cam = 4.4;
+      const persp = cam / (cam + y2 * 0.52);
+      return {
+        sx: width * 0.5 + x1 * scale * persp,
+        sy: height * 0.44 - z2 * scale * persp,
+        depth: y2,
+      };
+    }
+
+    // Flamm's paraboloid gravitational funnel height
+    function funnelZ(u) {
+      // u in [0, 1]: 0 at event horizon throat, 1 at flat outer edge
+      return -1.08 * Math.pow(1 - Math.sqrt(u), 1.45) + 0.16;
+    }
+
+    function render() {
+      if (!width || !height) return;
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      const ink = dark ? "242,239,233" : "19,18,21";
+      const accent = dark ? "224,138,149" : "138,36,50";
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const scale = Math.min(width, height) * 0.47;
+      const rMin = 0.34;
+      const rMax = 1.62;
+      const rot = t * 0.14;
+      const breathe = Math.sin(t * 0.7) * 0.025;
+
+      // Soft central void glow inside the throat
+      const throatC = project(0, 0, funnelZ(0) - 0.08, scale);
+      const voidR = scale * 0.44;
+      const vg = ctx.createRadialGradient(throatC.sx, throatC.sy, voidR * 0.08, throatC.sx, throatC.sy, voidR);
+      vg.addColorStop(0, dark ? "rgba(0,0,0,0.75)" : "rgba(19,18,21,0.14)");
+      vg.addColorStop(0.55, `rgba(${accent},${dark ? 0.12 : 0.06})`);
+      vg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = vg;
+      ctx.beginPath();
+      ctx.arc(throatC.sx, throatC.sy, voidR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 1. Radial meridian curves plunging smoothly into the horizon
+      const radials = 28;
+      const rSteps = 26;
+      for (let j = 0; j < radials; j++) {
+        const baseA = (j / radials) * Math.PI * 2 + rot;
+        let prev = null;
+        for (let s = 0; s <= rSteps; s++) {
+          const u = s / rSteps;
+          const r = rMin + Math.pow(u, 1.15) * (rMax - rMin);
+          const swirl = (1 - u) * (1 - u) * 0.42;
+          const a = baseA + swirl;
+          const z = funnelZ(u) + breathe * (1 - u);
+          const pt = project(Math.cos(a) * r, Math.sin(a) * r, z, scale);
+
+          if (prev) {
+            const dFactor = Math.max(0.18, Math.min(1, 0.62 - pt.depth * 0.24));
+            const edgeFade = u > 0.82 ? 1 - (u - 0.82) / 0.18 : 1;
+            const alpha = (0.12 + (1 - u) * 0.3) * dFactor * edgeFade;
+            ctx.strokeStyle =
+              u < 0.16
+                ? `rgba(${accent},${Math.min(0.85, alpha * 1.65).toFixed(3)})`
+                : `rgba(${ink},${alpha.toFixed(3)})`;
+            ctx.lineWidth = u < 0.18 ? 0.9 : 0.65;
+            ctx.beginPath();
+            ctx.moveTo(prev.sx, prev.sy);
+            ctx.lineTo(pt.sx, pt.sy);
+            ctx.stroke();
+          }
+          prev = pt;
+        }
+      }
+
+      // 2. Concentric latitude mesh rings (outer flat sheet -> event horizon throat)
+      const rings = 13;
+      const segs = 72;
+      for (let i = 0; i < rings; i++) {
+        const u = i / (rings - 1);
+        const r = rMin + Math.pow(u, 1.15) * (rMax - rMin);
+        const z = funnelZ(u) + breathe * (1 - u);
+        const isHorizon = i === 0;
+        let prev = null;
+
+        for (let s = 0; s <= segs; s++) {
+          const a = (s / segs) * Math.PI * 2 + rot;
+          const pt = project(Math.cos(a) * r, Math.sin(a) * r, z, scale);
+          if (prev) {
+            const dFactor = Math.max(0.22, Math.min(1, 0.66 - pt.depth * 0.26));
+            const edgeFade = u > 0.85 ? 1 - (u - 0.85) / 0.18 : 1;
+            if (isHorizon) {
+              ctx.strokeStyle = `rgba(${accent},${(0.88 * dFactor).toFixed(3)})`;
+              ctx.lineWidth = 1.45;
+            } else {
+              const alpha = (0.14 + (1 - u) * 0.28) * dFactor * edgeFade;
+              ctx.strokeStyle = `rgba(${ink},${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.65;
+            }
+            ctx.beginPath();
+            ctx.moveTo(prev.sx, prev.sy);
+            ctx.lineTo(pt.sx, pt.sy);
+            ctx.stroke();
+          }
+          prev = pt;
+        }
+      }
+
+      // 3. Three gentle orbiting points along the curved spacetime mesh
+      const orbits = [
+        { u: 0.08, speed: 0.9, phase: 0.4 },
+        { u: 0.24, speed: 0.55, phase: 2.5 },
+        { u: 0.5, speed: 0.34, phase: 4.7 },
+      ];
+      for (let k = 0; k < orbits.length; k++) {
+        const o = orbits[k];
+        const r = rMin + Math.pow(o.u, 1.15) * (rMax - rMin);
+        const a = o.phase + t * o.speed + rot;
+        const pt = project(Math.cos(a) * r, Math.sin(a) * r, funnelZ(o.u) + breathe * (1 - o.u), scale);
+        ctx.fillStyle = `rgba(${accent},0.9)`;
+        ctx.beginPath();
+        ctx.arc(pt.sx, pt.sy, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function loop(now) {
+      const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
+      last = now;
+      if (!reduced) t += dt;
+      tilt.pitch += (tilt.tPitch - tilt.pitch) * 0.07;
+      tilt.yaw += (tilt.tYaw - tilt.yaw) * 0.07;
+
+      const qView = $("view-questions");
+      if (qView && !qView.hidden) {
+        if (!width) resize();
+        render();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    resize();
+    requestAnimationFrame(loop);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     setupLanguage();
     setupTheme();
     setupControls();
+    setupBlackHoleMesh();
     navigate((location.hash || "#home").slice(1));
     startQuestionCycle();
     setInterval(tickClock, 30000);
