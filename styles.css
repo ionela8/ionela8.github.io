@@ -2015,3 +2015,216 @@ body {
     aspect-ratio: 16 / 9.5;
   }
 }
+
+/* ==========================================================================
+   SINGLE-AXIS HISTORICAL CHRONOLOGICAL ARROW (Top of Research page)
+   ========================================================================== */
+.block--timeline {
+  margin-top: 28px;
+}
+
+.ax-legend {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 12px;
+}
+
+.ax-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.96rem;
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.ax-key::before {
+  content: "";
+  width: 22px;
+  height: 2.5px;
+  background: var(--ink);
+}
+
+.ax-key--research::before {
+  background: var(--accent);
+}
+
+.ax-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--tile);
+}
+
+.ax {
+  position: relative;
+  min-width: 960px;
+  height: 296px;
+  margin: 0 42px;
+}
+
+/* Central historical arrow line */
+.ax-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--hairline-strong);
+  transform: translateY(-50%);
+}
+
+.ax-line::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-top: 1.2px solid var(--ink-2);
+  border-right: 1.2px solid var(--ink-2);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Duration spans hugging the single axis (Study above line, Research overlapping directly below) */
+.ax-span {
+  position: absolute;
+  top: 50%;
+  height: 3px;
+  transform-origin: left center;
+  animation: barGrow 0.9s var(--ease) both;
+}
+
+.ax-span--study {
+  margin-top: -3.5px;
+  background: var(--ink);
+  opacity: 0.85;
+}
+
+.ax-span--research {
+  margin-top: 1px;
+  background: var(--accent);
+}
+
+.ax-span.is-current {
+  background: linear-gradient(90deg, var(--ink) 45%, color-mix(in srgb, var(--ink) 20%, transparent));
+}
+
+/* Year ticks directly along the axis */
+.ax-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  pointer-events: none;
+}
+
+.ax-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.ax-tick::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 9px;
+  margin: -4px auto 0;
+  background: var(--hairline-strong);
+}
+
+.ax-tick span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.84rem;
+  font-variant: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: var(--tile);
+  padding: 0 3px;
+}
+
+/* Milestone callouts anchored to the single axis */
+.ax-node {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  z-index: 2;
+}
+
+.ax-dot {
+  position: absolute;
+  left: -3.5px;
+  top: -3.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tile);
+  border: 1.5px solid var(--ink);
+}
+
+.ax-node--research .ax-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.ax-node.is-current .ax-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+.ax-stem {
+  position: absolute;
+  left: -0.5px;
+  width: 1px;
+  background: var(--hairline-strong);
+}
+
+.ax-node--research .ax-stem {
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Vertical stem heights (tier 0 close to axis, tier 1 gracefully elevated) */
+.ax-node--top.ax-tier-0 .ax-stem { bottom: 4px; height: 34px; }
+.ax-node--top.ax-tier-1 .ax-stem { bottom: 4px; height: 84px; }
+.ax-node--bottom.ax-tier-0 .ax-stem { top: 24px; height: 22px; }
+.ax-node--bottom.ax-tier-1 .ax-stem { top: 24px; height: 74px; }
+
+.ax-label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  white-space: nowrap;
+}
+
+.ax-node--top.ax-tier-0 .ax-label { bottom: 42px; }
+.ax-node--top.ax-tier-1 .ax-label { bottom: 92px; }
+.ax-node--bottom.ax-tier-0 .ax-label { top: 48px; }
+.ax-node--bottom.ax-tier-1 .ax-label { top: 100px; }
+
+.ax-align-start .ax-label { left: -4px; text-align: left; }
+.ax-align-center .ax-label { left: 0; transform: translateX(-50%); text-align: center; }
+.ax-align-end .ax-label { right: -4px; text-align: right; }
+
+.ax-name {
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.ax-node--research .ax-name {
+  color: var(--accent);
+}
+
+.ax-meta {
+  font-size: 0.88rem;
+  font-variant: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  line-height: 1.15;
+}

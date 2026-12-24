@@ -99,43 +99,71 @@
     } catch (_) {}
   }
 
-  /* ---------- Chronological axis ---------- */
+  /* ---------- Single-axis historical chronological arrow ---------- */
   function renderTimeline(C) {
     const items = C.institutions;
     const min = 2018;
-    const max = 2027.25;
+    const max = 2027.35;
     const now = new Date();
-    const nowY = Math.min(max, now.getFullYear() + now.getMonth() / 12);
+    const nowY = Math.min(2027.15, now.getFullYear() + now.getMonth() / 12);
     const pct = (y) => ((y - min) / (max - min)) * 100;
-    const lanes = Math.max(...items.map((i) => i.lane)) + 1;
 
-    const bars = items
-      .map((i, k) => {
-        const end = i.end == null ? nowY : i.end;
-        const width = Math.max(pct(end) - pct(i.start), 0.9);
-        const cls = ["tl-item", `tl-item--${i.type}`, i.align === "end" ? "tl-item--end" : "", i.end == null ? "is-current" : ""].join(" ");
-        return `<div class="${cls}" style="left:${pct(i.start)}%;width:${width}%;top:${i.lane * 62}px;--d:${k * 0.07}s">
-          <span class="tl-bar"></span>
-          <span class="tl-label"><span class="tl-name">${i.name}</span><span class="tl-meta">${i.meta}</span></span>
+    // Placement geometry along the single arrow:
+    // Study sits cleanly ABOVE the arrow (ink); Research sits cleanly BELOW (maroon), showing overlaps directly on the axis.
+    const layout = [
+      { side: "top", tier: 0, align: "start" },    // UWC Mostar (2018–20)
+      { side: "top", tier: 0, align: "center" },   // St. Olaf College (2020–24)
+      { side: "bottom", tier: 0, align: "center" },// University of Rochester (2023, overlapping St. Olaf!)
+      { side: "top", tier: 1, align: "center" },   // KU Leuven (2025)
+      { side: "bottom", tier: 0, align: "end" },   // Fermilab (2025)
+      { side: "bottom", tier: 1, align: "end" },   // Northwestern (2025–26)
+      { side: "top", tier: 0, align: "end" },      // Texas A&M (2026–)
+    ];
+
+    let spans = "";
+    let callouts = "";
+
+    items.forEach((item, k) => {
+      const cfg = layout[k] || { side: item.type === "research" ? "bottom" : "top", tier: 0, align: "center" };
+      const end = item.end == null ? nowY : item.end;
+      const x1 = pct(item.start);
+      const x2 = pct(end);
+      const w = Math.max(x2 - x1, 0.9);
+      const mid = x1 + w / 2;
+      const anchorX = cfg.align === "start" ? x1 : cfg.align === "end" ? x2 : mid;
+      const isCurrent = item.end == null;
+
+      // Overlapping highlight segment directly hugging the single axis
+      spans += `<span class="ax-span ax-span--${item.type}${isCurrent ? " is-current" : ""}" style="left:${x1}%;width:${w}%"></span>`;
+
+      // Callout stem + editorial label above (Study) or below (Research) the arrow
+      callouts += `
+        <div class="ax-node ax-node--${cfg.side} ax-node--${item.type} ax-tier-${cfg.tier} ax-align-${cfg.align}${isCurrent ? " is-current" : ""}" style="left:${anchorX}%">
+          <span class="ax-dot"></span>
+          <span class="ax-stem"></span>
+          <span class="ax-label">
+            <span class="ax-name">${item.name}</span>
+            <span class="ax-meta">${item.meta}</span>
+          </span>
         </div>`;
-      })
-      .join("");
+    });
 
     let ticks = "";
-    for (let y = min; y <= 2027; y++) ticks += `<span class="tl-tick" style="left:${pct(y)}%"><span>${y}</span></span>`;
+    for (let y = 2018; y <= 2027; y++) {
+      ticks += `<span class="ax-tick" style="left:${pct(y)}%"><span>${y}</span></span>`;
+    }
 
     $("journey").innerHTML = `
-      <div class="tl-legend">
-        <span class="tl-key tl-key--study">${C.ui.timelineStudy}</span>
-        <span class="tl-key tl-key--research">${C.ui.timelineResearch}</span>
+      <div class="ax-legend">
+        <span class="ax-key ax-key--study">${C.ui.timelineStudy}</span>
+        <span class="ax-key ax-key--research">${C.ui.timelineResearch}</span>
       </div>
-      <div class="tl-scroll">
-        <div class="tl">
-          <div class="tl-lanes" style="height:${lanes * 62 + 6}px">
-            ${bars}
-            <span class="tl-now" style="left:${pct(nowY)}%"><span>${C.ui.now}</span></span>
-          </div>
-          <div class="tl-axis">${ticks}</div>
+      <div class="ax-scroll">
+        <div class="ax">
+          <div class="ax-line" aria-hidden="true"></div>
+          ${spans}
+          <div class="ax-ticks">${ticks}</div>
+          ${callouts}
         </div>
       </div>`;
   }
