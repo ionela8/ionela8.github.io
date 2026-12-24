@@ -2594,3 +2594,53 @@ body {
 [data-theme="dark"] .hero-signature {
   filter: invert(1) brightness(0.95);
 }
+
+/* Royal ink signature in the top-left header (outside cards) + clean bio card without duplicate name */
+.site-header {
+  --header-h: 82px;
+}
+
+.header-inner {
+  height: 82px;
+}
+
+.site-wordmark--sig {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.header-signature {
+  display: block;
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+[data-theme="dark"] .header-signature {
+  filter: invert(1) brightness(0.95);
+}
+
+.tile-intro {
+  justify-content: center;
+}
+
+.hero-tagline--lead {
+  margin: 18px 0 0;
+  font-size: clamp(1.75rem, 2.8vw, 2.55rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.hero-intro {
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .header-signature {
+    height: 38px;
+  }
+}
