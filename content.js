@@ -36,7 +36,7 @@ window.SITE_LOCALES = {
      ====================================================================== */
   en: {
     lang: "en",
-    pageTitle: "Ionela Popa — Physics · Texas A&M University",
+    pageTitle: "Ionela Popa · Physics, Texas A&M University",
     ui: {
       nav: {
         research: "Research",
@@ -62,7 +62,7 @@ window.SITE_LOCALES = {
       eyebrow: "PhD student · Department of Physics, Texas A&M",
       first: "Ionela",
       last: "Popa",
-      tagline: "Theoretical physics — quantum field theory and gravity.",
+      tagline: "Theoretical physics: quantum field theory and gravity.",
       portraitAlt: "Ionela Popa at CERN",
       intro:
         "I'm a first-year PhD student in physics at Texas A&M, focusing on theoretical physics. Before that, I studied at St. Olaf College and KU Leuven and did research at Fermilab and Northwestern. Outside physics, I play guitar and mentor students in science.",
@@ -179,31 +179,31 @@ window.SITE_LOCALES = {
           tag: "Emergent spacetime",
           motif: "emergence",
           question: "Is spacetime fundamental?",
-          short: "Holographic dualities suggest that spacetime geometry can emerge from entanglement in a quantum system without gravity.",
+          short: "To be, or not to be. In theoretical physics, the question is what it means for spacetime itself to be. Holographic dualities suggest geometry can emerge from entanglement in a quantum system without gravity.",
         },
         {
           tag: "Black holes",
           motif: "horizon",
           question: "Is information lost in black hole evaporation?",
-          short: "The answer is a sharp test of how gravity and quantum mechanics fit together.",
+          short: "To be, or not to be. At an event horizon, physics asks whether information ever truly ceases to be, offering a sharp test of how gravity and quantum mechanics fit together.",
         },
         {
           tag: "Time",
           motif: "time",
           question: "Why does time have a direction?",
-          short: "Microscopic laws are nearly time-symmetric, yet entropy increases. The asymmetry seems to trace back to a low-entropy early universe.",
+          short: "To be, or to become. Microscopic laws are nearly time-symmetric, yet entropy increases. The asymmetry seems to trace back to a low-entropy early universe.",
         },
         {
           tag: "Symmetry",
           motif: "symmetry",
           question: "What links superconductors and the Higgs mechanism?",
-          short: "Spontaneous symmetry breaking connects condensed matter and particle physics in a surprisingly direct way.",
+          short: "To be symmetric, or to break symmetry. Spontaneous symmetry breaking connects condensed matter and particle physics in a surprisingly direct way.",
         },
         {
           tag: "Access",
           motif: "humanity",
           question: "Who gets to do physics?",
-          short: "Access to science still depends too much on where you grow up and on gender. That's why I mentor.",
+          short: "To be in the room, or not to be. Access to science still depends too much on where you grow up and on gender. That is why I mentor.",
         },
       ],
     },
@@ -211,14 +211,14 @@ window.SITE_LOCALES = {
     art: {
       kicker: "Art",
       heading: "Music &amp; theater",
-      text: "Music and theater have shaped how I think about physics—one through sound and vibration, the other through self-contained worlds.",
+      text: "To be, or not to be. Theater asks what it means to exist inside a world; physics asks how a world comes to be at all.",
       items: [
         {
           image: "assets/guitar-crop.jpg",
           focus: "45% 50%",
           duration: "UWC & St. Olaf · 5 years",
           title: "Guitar",
-          line: "During my time at UWC and St. Olaf, I practiced guitar for five years. Playing gave me a direct way to approach sound and its relationship with nature—and a different perspective on physical vibrations.",
+          line: "During my time at UWC and St. Olaf, I practiced guitar for five years. Playing gave me a direct way to approach sound and its relationship with nature, and a different perspective on physical vibrations.",
           alt: "Ionela playing classical guitar in an open field",
         },
         {
@@ -226,7 +226,7 @@ window.SITE_LOCALES = {
           focus: "50% 35%",
           duration: "IB Theater · UWC Mostar",
           title: "Theater",
-          line: "Studying theater in the IB taught me that each play is its own world, governed by its own internal logic—much like a physical theory.",
+          line: "Studying theater in the IB taught me that each play is its own world, governed by its own internal logic, much like a physical theory.",
           alt: "Ionela performing on stage under a spotlight",
         },
       ],
@@ -239,7 +239,7 @@ window.SITE_LOCALES = {
       countries: ["Moldova", "Bosnia & Herzegovina", "Switzerland", "Belgium", "United States"],
       teachingTitle: "Teaching & global mentorship",
       teachingParagraph:
-        "Teaching is one of the things I love most — and as I continue gaining experience as a scientist, I intend to be a mentor for students in science. My current focus is mentoring girls from Afghanistan through the HAQ Foundation, and in the future I hope to expand this into a global mentorship network across the world to give back the UWC values of peace, curiosity, and equal opportunity through education.",
+        "Teaching is one of the things I love most, and as I continue gaining experience as a scientist, I intend to be a mentor for students in science. My current focus is mentoring girls from Afghanistan through the HAQ Foundation, and in the future I hope to expand this into a global mentorship network across the world to give back the UWC values of peace, curiosity, and equal opportunity through education.",
       image: "assets/moldova-crop.jpg",
       alt: "Ionela holding the flag of Moldova",
       badge: "Moldova",
@@ -315,7 +315,7 @@ window.SITE_LOCALES = {
      ====================================================================== */
   ro: {
     lang: "ro",
-    pageTitle: "Ionela Popa — Fizică · Texas A&M University",
+    pageTitle: "Ionela Popa · Fizică, Texas A&M University",
     ui: {
       nav: {
         research: "Cercetare",
@@ -341,7 +341,7 @@ window.SITE_LOCALES = {
       eyebrow: "Doctorandă · Departamentul de Fizică, Texas A&M",
       first: "Ionela",
       last: "Popa",
-      tagline: "Fizică teoretică — teoria cuantică a câmpurilor și gravitație.",
+      tagline: "Fizică teoretică: teoria cuantică a câmpurilor și gravitație.",
       portraitAlt: "Ionela Popa la CERN",
       intro:
         "Sunt doctorandă în anul întâi la Departamentul de Fizică al Texas A&M, cu accent pe fizica teoretică. Înainte am studiat la St. Olaf College și KU Leuven și am făcut cercetare la Fermilab și Northwestern. În afara fizicii cânt la chitară și fac mentorat pentru elevi și studenți în științe.",
@@ -458,31 +458,31 @@ window.SITE_LOCALES = {
           tag: "Spațiu-timp emergent",
           motif: "emergence",
           question: "Este spațiu-timpul fundamental?",
-          short: "Dualitățile holografice sugerează că geometria spațiu-timpului poate emerge din corelațiile cuantice ale unui sistem fără gravitație.",
+          short: "A fi sau a nu fi. În fizica teoretică, întrebarea este ce înseamnă ca spațiu-timpul însuși să existe. Dualitățile holografice sugerează că geometria poate emerge din corelațiile cuantice ale unui sistem fără gravitație.",
         },
         {
           tag: "Găuri negre",
           motif: "horizon",
           question: "Se pierde informația în evaporarea găurilor negre?",
-          short: "Răspunsul este un test clar al felului în care gravitația și mecanica cuantică se potrivesc.",
+          short: "A fi sau a nu fi. La orizontul unei găuri negre, fizica întreabă dacă informația încetează vreodată să existe, oferind un test clar al felului în care gravitația și mecanica cuantică se potrivesc.",
         },
         {
           tag: "Timp",
           motif: "time",
           question: "De ce are timpul o direcție?",
-          short: "Legile microscopice sunt aproape simetrice în timp, totuși entropia crește. Asimetria pare să provină dintr-un univers timpuriu cu entropie scăzută.",
+          short: "A fi sau a deveni. Legile microscopice sunt aproape simetrice în timp, totuși entropia crește. Asimetria pare să provină dintr-un univers timpuriu cu entropie scăzută.",
         },
         {
           tag: "Simetrie",
           motif: "symmetry",
           question: "Ce leagă supraconductorii de mecanismul Higgs?",
-          short: "Ruperea spontană a simetriei leagă fizica materiei condensate de fizica particulelor într-un mod surprinzător de direct.",
+          short: "A păstra simetria sau a o rupe. Ruperea spontană a simetriei leagă fizica materiei condensate de fizica particulelor într-un mod surprinzător de direct.",
         },
         {
           tag: "Acces",
           motif: "humanity",
           question: "Cine ajunge să facă fizică?",
-          short: "Accesul la știință depinde încă prea mult de locul în care crești și de gen. De aceea fac mentorat.",
+          short: "A fi în sală sau a lipsi. Accesul la știință depinde încă prea mult de locul în care crești și de gen. De aceea fac mentorat.",
         },
       ],
     },
@@ -490,14 +490,14 @@ window.SITE_LOCALES = {
     art: {
       kicker: "Artă",
       heading: "Muzică &amp; teatru",
-      text: "Muzica și teatrul mi-au modelat felul de a gândi fizica — una prin sunet și vibrație, celălalt prin lumi cu reguli proprii.",
+      text: "A fi sau a nu fi. Teatrul întreabă ce înseamnă să exiști într-o lume; fizica întreabă cum ajunge o lume să existe.",
       items: [
         {
           image: "assets/guitar-crop.jpg",
           focus: "45% 50%",
           duration: "UWC & St. Olaf · 5 ani",
           title: "Chitară",
-          line: "În perioada de la UWC și St. Olaf am studiat chitara timp de cinci ani. Cântatul mi-a oferit o cale directă de a înțelege sunetul și legătura lui cu natura — și o perspectivă diferită asupra vibrațiilor fizice.",
+          line: "În perioada de la UWC și St. Olaf am studiat chitara timp de cinci ani. Cântatul mi-a oferit o cale directă de a înțelege sunetul și legătura lui cu natura, precum și o perspectivă diferită asupra vibrațiilor fizice.",
           alt: "Ionela cântând la chitară clasică pe un câmp",
         },
         {
@@ -505,7 +505,7 @@ window.SITE_LOCALES = {
           focus: "50% 35%",
           duration: "Teatru IB · UWC Mostar",
           title: "Teatru",
-          line: "Studiind teatrul în programul IB, am învățat că fiecare piesă este propria sa lume, guvernată de o logică internă proprie — într-un mod asemănător teoriilor fizice.",
+          line: "Studiind teatrul în programul IB, am învățat că fiecare piesă este propria sa lume, guvernată de o logică internă proprie, într-un mod asemănător teoriilor fizice.",
           alt: "Ionela pe scenă, în lumina reflectorului",
         },
       ],
@@ -518,7 +518,7 @@ window.SITE_LOCALES = {
       countries: ["Moldova", "Bosnia și Herțegovina", "Elveția", "Belgia", "Statele Unite"],
       teachingTitle: "Predare & mentorat global",
       teachingParagraph:
-        "Predarea este unul dintre lucrurile pe care le iubesc cel mai mult — iar pe măsură ce acumulez experiență ca cercetătoare, îmi doresc să fiu mentor pentru elevii și studenții pasionați de știință. În prezent, efortul meu principal este mentoratul fetelor din Afganistan prin Fundația HAQ, iar în viitor îmi doresc să extind această rețea de mentorat în întreaga lume, pentru a da mai departe valorile UWC ale păcii, curiozității și șanselor egale prin educație.",
+        "Predarea este unul dintre lucrurile pe care le iubesc cel mai mult, iar pe măsură ce acumulez experiență ca cercetătoare, îmi doresc să fiu mentor pentru elevii și studenții pasionați de știință. În prezent, efortul meu principal este mentoratul fetelor din Afganistan prin Fundația HAQ, iar în viitor îmi doresc să extind această rețea de mentorat în întreaga lume, pentru a da mai departe valorile UWC ale păcii, curiozității și șanselor egale prin educație.",
       image: "assets/moldova-crop.jpg",
       alt: "Ionela ținând drapelul Republicii Moldova",
       badge: "Moldova",
