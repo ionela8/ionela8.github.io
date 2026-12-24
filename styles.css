@@ -2532,3 +2532,34 @@ body {
   font-style: italic;
   font-weight: 300;
 }
+
+/* Fountain-pen cursive signature style + long tapering flourish line for Ionela Popa */
+.hero-name {
+  margin-top: 12px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: "Pinyon Script", "Cormorant Garamond", cursive;
+  font-size: clamp(3.3rem, 5.6vw, 5.1rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.005em;
+}
+
+.sig-text {
+  display: inline-block;
+  padding-right: 12px;
+}
+
+#hero-name-2 {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.sig-flourish {
+  width: clamp(230px, 30vw, 350px);
+  height: 15px;
+  margin-top: 2px;
+  overflow: visible;
+  color: var(--ink);
+}
