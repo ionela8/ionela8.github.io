@@ -137,13 +137,13 @@
       // Overlapping highlight segment directly hugging the single axis
       spans += `<span class="ax-span ax-span--${item.type}${isCurrent ? " is-current" : ""}" style="left:${x1}%;width:${w}%"></span>`;
 
-      // Callout stem + editorial label above (Study) or below (Research) the arrow
+      // Callout stem + official PNG logo & location/years above (Study) or below (Research) the arrow
       callouts += `
-        <div class="ax-node ax-node--${cfg.side} ax-node--${item.type} ax-tier-${cfg.tier} ax-align-${cfg.align}${isCurrent ? " is-current" : ""}" style="left:${anchorX}%">
+        <div class="ax-node ax-node--${cfg.side} ax-node--${item.type} ax-tier-${cfg.tier} ax-align-${cfg.align}${isCurrent ? " is-current" : ""}" style="left:${anchorX}%" title="${item.name} — ${item.meta}">
           <span class="ax-dot"></span>
           <span class="ax-stem"></span>
           <span class="ax-label">
-            <span class="ax-name">${item.name}</span>
+            ${item.logo ? `<img class="ax-logo${item.seal ? " ax-logo--seal" : ""}" src="${item.logo}" alt="${item.name}" loading="lazy" decoding="async" />` : `<span class="ax-name">${item.name}</span>`}
             <span class="ax-meta">${item.meta}</span>
           </span>
         </div>`;

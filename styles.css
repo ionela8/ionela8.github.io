@@ -2330,3 +2330,51 @@ body {
     height: 40px;
   }
 }
+
+/* Official PNG logos along the single-axis historical chronological arrow */
+.ax {
+  height: 364px;
+}
+
+.ax-node--top.ax-tier-0 .ax-stem { bottom: 4px; height: 30px; }
+.ax-node--top.ax-tier-1 .ax-stem { bottom: 4px; height: 94px; }
+.ax-node--bottom.ax-tier-0 .ax-stem { top: 24px; height: 22px; }
+.ax-node--bottom.ax-tier-1 .ax-stem { top: 24px; height: 84px; }
+
+.ax-node--top.ax-tier-0 .ax-label { bottom: 38px; }
+.ax-node--top.ax-tier-1 .ax-label { bottom: 102px; }
+.ax-node--bottom.ax-tier-0 .ax-label { top: 50px; }
+.ax-node--bottom.ax-tier-1 .ax-label { top: 112px; }
+
+.ax-label {
+  gap: 5px;
+}
+
+.ax-align-start .ax-label { align-items: flex-start; }
+.ax-align-center .ax-label { align-items: center; }
+.ax-align-end .ax-label { align-items: flex-end; }
+
+.ax-logo {
+  display: block;
+  max-height: 24px;
+  max-width: 104px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.ax-logo--seal {
+  max-height: 34px;
+  max-width: 34px;
+}
+
+[data-theme="dark"] .ax-logo {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 3px 5px;
+  border-radius: 3px;
+}
+
+[data-theme="dark"] .ax-logo--seal {
+  border-radius: 50%;
+  padding: 3px;
+}

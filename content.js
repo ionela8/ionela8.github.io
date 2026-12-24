@@ -4,23 +4,23 @@
  */
 
 const INSTITUTIONS_EN = [
-  { name: "UWC Mostar", meta: "Mostar · 2018–20", start: 2018.67, end: 2020.42, type: "study", lane: 0 },
-  { name: "St. Olaf College", meta: "Minnesota · 2020–24", start: 2020.67, end: 2024.42, type: "study", lane: 0 },
-  { name: "University of Rochester", meta: "New York · 2023", start: 2023.37, end: 2023.67, type: "research", lane: 1 },
-  { name: "KU Leuven", meta: "Belgium · 2025", start: 2025.0, end: 2025.5, type: "study", lane: 2 },
-  { name: "Fermilab", meta: "Illinois · 2025", start: 2025.67, end: 2025.95, type: "research", lane: 1 },
-  { name: "Northwestern University", meta: "Illinois · 2025–26", start: 2025.67, end: 2026.25, type: "research", lane: 3, align: "end" },
-  { name: "Texas A&M University", meta: "Texas · 2026–", start: 2026.6, end: null, type: "study", lane: 0, align: "end" },
+  { name: "UWC Mostar", meta: "Mostar · 2018–20", logo: "assets/logos/uwc.png", start: 2018.67, end: 2020.42, type: "study", lane: 0 },
+  { name: "St. Olaf College", meta: "Minnesota · 2020–24", logo: "assets/logos/stolaf.png", start: 2020.67, end: 2024.42, type: "study", lane: 0 },
+  { name: "University of Rochester", meta: "New York · 2023", logo: "assets/logos/rochester.png", seal: true, start: 2023.37, end: 2023.67, type: "research", lane: 1 },
+  { name: "KU Leuven", meta: "Belgium · 2025", logo: "assets/logos/kuleuven.png", start: 2025.0, end: 2025.5, type: "study", lane: 2 },
+  { name: "Fermilab", meta: "Illinois · 2025", logo: "assets/logos/fermilab.png", start: 2025.67, end: 2025.95, type: "research", lane: 1 },
+  { name: "Northwestern University", meta: "Illinois · 2025–26", logo: "assets/logos/northwestern.png", start: 2025.67, end: 2026.25, type: "research", lane: 3, align: "end" },
+  { name: "Texas A&M University", meta: "Texas · 2026–", logo: "assets/logos/tamu.png", seal: true, start: 2026.6, end: null, type: "study", lane: 0, align: "end" },
 ];
 
 const INSTITUTIONS_RO = [
-  { name: "UWC Mostar", meta: "Mostar · 2018–20", start: 2018.67, end: 2020.42, type: "study", lane: 0 },
-  { name: "St. Olaf College", meta: "Minnesota · 2020–24", start: 2020.67, end: 2024.42, type: "study", lane: 0 },
-  { name: "University of Rochester", meta: "New York · 2023", start: 2023.37, end: 2023.67, type: "research", lane: 1 },
-  { name: "KU Leuven", meta: "Belgia · 2025", start: 2025.0, end: 2025.5, type: "study", lane: 2 },
-  { name: "Fermilab", meta: "Illinois · 2025", start: 2025.67, end: 2025.95, type: "research", lane: 1 },
-  { name: "Northwestern University", meta: "Illinois · 2025–26", start: 2025.67, end: 2026.25, type: "research", lane: 3, align: "end" },
-  { name: "Texas A&M University", meta: "Texas · 2026–", start: 2026.6, end: null, type: "study", lane: 0, align: "end" },
+  { name: "UWC Mostar", meta: "Mostar · 2018–20", logo: "assets/logos/uwc.png", start: 2018.67, end: 2020.42, type: "study", lane: 0 },
+  { name: "St. Olaf College", meta: "Minnesota · 2020–24", logo: "assets/logos/stolaf.png", start: 2020.67, end: 2024.42, type: "study", lane: 0 },
+  { name: "University of Rochester", meta: "New York · 2023", logo: "assets/logos/rochester.png", seal: true, start: 2023.37, end: 2023.67, type: "research", lane: 1 },
+  { name: "KU Leuven", meta: "Belgia · 2025", logo: "assets/logos/kuleuven.png", start: 2025.0, end: 2025.5, type: "study", lane: 2 },
+  { name: "Fermilab", meta: "Illinois · 2025", logo: "assets/logos/fermilab.png", start: 2025.67, end: 2025.95, type: "research", lane: 1 },
+  { name: "Northwestern University", meta: "Illinois · 2025–26", logo: "assets/logos/northwestern.png", start: 2025.67, end: 2026.25, type: "research", lane: 3, align: "end" },
+  { name: "Texas A&M University", meta: "Texas · 2026–", logo: "assets/logos/tamu.png", seal: true, start: 2026.6, end: null, type: "study", lane: 0, align: "end" },
 ];
 
 const SOCIALS = [
