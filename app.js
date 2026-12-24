@@ -296,9 +296,10 @@
             ${sec.entries
               .map(
                 (e) => `
-              <li>
+              <li class="${e.logo ? "cv-has-logo" : ""}">
                 <span class="cv-period">${e.period}</span>
                 <span class="cv-main"><span class="cv-role">${e.role}</span>${e.place ? `<span class="cv-place">${e.place}</span>` : ""}</span>
+                ${e.logo ? `<span class="cv-logo"><img src="${e.logo}" alt="${e.place || e.role} logo" loading="lazy" decoding="async" /></span>` : ""}
               </li>`
               )
               .join("")}

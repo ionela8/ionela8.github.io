@@ -2237,3 +2237,67 @@ body {
 .g-media {
   aspect-ratio: 4 / 2.85;
 }
+
+/* Understated, small, borderless mesh black hole beside Questions title */
+.q-head-split {
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 24px;
+  align-items: end;
+}
+
+.mesh-frame {
+  width: 210px;
+  aspect-ratio: 16 / 10;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+@media (max-width: 860px) {
+  .q-head-split {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .mesh-frame {
+    width: 180px;
+  }
+}
+
+/* Official institutional PNG logos on the CV page */
+.cv-list li.cv-has-logo {
+  grid-template-columns: 92px 1fr 78px;
+  align-items: center;
+}
+
+.cv-logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 30px;
+}
+
+.cv-logo img {
+  max-width: 74px;
+  max-height: 28px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.92;
+}
+
+[data-theme="dark"] .cv-logo img {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 3px 5px;
+  border-radius: 3px;
+}
+
+@media (max-width: 480px) {
+  .cv-list li.cv-has-logo {
+    grid-template-columns: 1fr 68px;
+  }
+
+  .cv-list li.cv-has-logo .cv-period {
+    grid-column: 1 / -1;
+  }
+}
