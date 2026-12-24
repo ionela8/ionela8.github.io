@@ -2478,3 +2478,31 @@ body {
   width: 12px;
   height: 12px;
 }
+
+/* Clean flag route spacing (no stray leading dot on wrapped line) */
+.route {
+  gap: 8px 18px;
+}
+
+.route .chip + .chip::before {
+  display: none;
+}
+
+/* Minimal hairline location pin icon in Contact page & Home Contact tile */
+.clock-label,
+.contact-affiliation {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pin-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.contact-affiliation {
+  margin-top: 12px;
+}

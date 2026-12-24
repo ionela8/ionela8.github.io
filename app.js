@@ -43,6 +43,9 @@
     us: '<svg class="flag-icon" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#FFFFFF"/><g fill="#B22234"><rect y="0" width="18" height="1.1"/><rect y="2.2" width="18" height="1.1"/><rect y="4.4" width="18" height="1.1"/><rect y="6.6" width="18" height="1.1"/><rect y="8.8" width="18" height="1.1"/><rect y="11" width="18" height="1.0"/></g><rect width="7.6" height="6.6" fill="#3C3B6E"/><g fill="#FFFFFF"><circle cx="1.6" cy="1.5" r="0.45"/><circle cx="3.8" cy="1.5" r="0.45"/><circle cx="6.0" cy="1.5" r="0.45"/><circle cx="2.7" cy="3.3" r="0.45"/><circle cx="4.9" cy="3.3" r="0.45"/><circle cx="1.6" cy="5.1" r="0.45"/><circle cx="3.8" cy="5.1" r="0.45"/><circle cx="6.0" cy="5.1" r="0.45"/></g></svg>',
   };
 
+  const PIN_ICON =
+    '<svg class="pin-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.2S3 9.7 3 6.2a5 5 0 1 1 10 0c0 3.5-5 8-5 8Z"/><circle cx="8" cy="6.2" r="1.6"/></svg>';
+
   function cardsHTML(items) {
     return items
       .map(
@@ -210,7 +213,7 @@
       .join("");
 
     setText("t-contact-label", tl.contact.label);
-    setText("t-clock-label", `${tl.contact.timeLabel} · ${tl.location}`);
+    setHTML("t-clock-label", `${PIN_ICON}<span>${tl.contact.timeLabel} · ${tl.location}</span>`);
     setText("t-contact-email", C.contact.email);
     tickClock();
 
@@ -308,7 +311,7 @@
     $("contact-email").href = `mailto:${C.contact.email}`;
     $("contact-secondary").textContent = C.contact.secondaryEmail;
     $("contact-secondary").href = `mailto:${C.contact.secondaryEmail}`;
-    setText("contact-affiliation", C.contact.affiliation);
+    setHTML("contact-affiliation", `${PIN_ICON}<span>${C.contact.affiliation}</span>`);
     $("contact-socials").innerHTML = socialsHTML(C.socials);
 
     // Footer
