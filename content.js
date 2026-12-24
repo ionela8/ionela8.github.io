@@ -236,7 +236,13 @@ window.SITE_LOCALES = {
       kicker: "Mentorship",
       heading: "Mentorship",
       lead: "First in my family to pursue higher education.",
-      countries: ["Moldova", "Bosnia & Herzegovina", "Switzerland", "Belgium", "United States"],
+      countries: [
+        { code: "md", name: "Moldova" },
+        { code: "ba", name: "Bosnia & Herzegovina" },
+        { code: "ch", name: "Switzerland" },
+        { code: "be", name: "Belgium" },
+        { code: "us", name: "United States" },
+      ],
       teachingTitle: "Teaching & global mentorship",
       teachingParagraph:
         "Teaching is one of the things I love most, and as I continue gaining experience as a scientist, I intend to be a mentor for students in science. My current focus is mentoring girls from Afghanistan through the HAQ Foundation, and in the future I hope to expand this into a global mentorship network across the world to give back the UWC values of peace, curiosity, and equal opportunity through education.",
@@ -515,7 +521,13 @@ window.SITE_LOCALES = {
       kicker: "Mentorat",
       heading: "Mentorat",
       lead: "Prima din familia mea care a urmat studii superioare.",
-      countries: ["Moldova", "Bosnia și Herțegovina", "Elveția", "Belgia", "Statele Unite"],
+      countries: [
+        { code: "md", name: "Moldova" },
+        { code: "ba", name: "Bosnia și Herțegovina" },
+        { code: "ch", name: "Elveția" },
+        { code: "be", name: "Belgia" },
+        { code: "us", name: "Statele Unite" },
+      ],
       teachingTitle: "Predare & mentorat global",
       teachingParagraph:
         "Predarea este unul dintre lucrurile pe care le iubesc cel mai mult, iar pe măsură ce acumulez experiență ca cercetătoare, îmi doresc să fiu mentor pentru elevii și studenții pasionați de știință. În prezent, efortul meu principal este mentoratul fetelor din Afganistan prin Fundația HAQ, iar în viitor îmi doresc să extind această rețea de mentorat în întreaga lume, pentru a da mai departe valorile UWC ale păcii, curiozității și șanselor egale prin educație.",

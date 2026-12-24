@@ -2458,3 +2458,23 @@ body {
   width: 200px;
   flex-shrink: 0;
 }
+
+/* Crisp country flags on the Mentorship route */
+.chip--country {
+  gap: 6px;
+}
+
+.flag-icon {
+  width: 17px;
+  height: 11.5px;
+  border-radius: 1.5px;
+  box-shadow: 0 0 0 0.5px rgba(19, 18, 21, 0.16);
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.flag-icon--sq {
+  width: 12px;
+  height: 12px;
+}

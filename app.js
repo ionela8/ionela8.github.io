@@ -34,6 +34,15 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 19.4 19.4 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2ZM7.6 4C5.61 4 4 5.61 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4C18.39 20 20 18.39 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6ZM17.25 5.5C17.94 5.5 18.5 6.06 18.5 6.75C18.5 7.44 17.94 8 17.25 8C16.56 8 16 7.44 16 6.75C16 6.06 16.56 5.5 17.25 5.5ZM12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7ZM12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9Z"/></svg>',
   };
 
+  // Crisp inline SVG country flags (renders cleanly on Windows, macOS, and mobile)
+  const FLAGS = {
+    md: '<svg class="flag-icon" viewBox="0 0 18 12" aria-hidden="true"><rect width="6" height="12" fill="#0046AE"/><rect x="6" width="6" height="12" fill="#FFD200"/><rect x="12" width="6" height="12" fill="#CC092F"/><path d="M9 3.6L10.3 5.2L9.8 7.8L9 8.4L8.2 7.8L7.7 5.2Z" fill="#8B5A2B"/><rect x="8.45" y="5.1" width="1.1" height="1.8" fill="#CC092F"/></svg>',
+    ba: '<svg class="flag-icon" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#002395"/><polygon points="5.2,0 14.4,0 14.4,12" fill="#FECB00"/><g fill="#FFFFFF"><circle cx="4.3" cy="1.4" r="0.65"/><circle cx="6.1" cy="3.6" r="0.65"/><circle cx="7.9" cy="5.8" r="0.65"/><circle cx="9.7" cy="8.0" r="0.65"/><circle cx="11.5" cy="10.2" r="0.65"/></g></svg>',
+    ch: '<svg class="flag-icon flag-icon--sq" viewBox="0 0 12 12" aria-hidden="true"><rect width="12" height="12" fill="#D52B1E"/><rect x="4.8" y="2.2" width="2.4" height="7.6" fill="#FFFFFF"/><rect x="2.2" y="4.8" width="7.6" height="2.4" fill="#FFFFFF"/></svg>',
+    be: '<svg class="flag-icon" viewBox="0 0 18 12" aria-hidden="true"><rect width="6" height="12" fill="#151515"/><rect x="6" width="6" height="12" fill="#FDDA24"/><rect x="12" width="6" height="12" fill="#EF3340"/></svg>',
+    us: '<svg class="flag-icon" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="12" fill="#FFFFFF"/><g fill="#B22234"><rect y="0" width="18" height="1.1"/><rect y="2.2" width="18" height="1.1"/><rect y="4.4" width="18" height="1.1"/><rect y="6.6" width="18" height="1.1"/><rect y="8.8" width="18" height="1.1"/><rect y="11" width="18" height="1.0"/></g><rect width="7.6" height="6.6" fill="#3C3B6E"/><g fill="#FFFFFF"><circle cx="1.6" cy="1.5" r="0.45"/><circle cx="3.8" cy="1.5" r="0.45"/><circle cx="6.0" cy="1.5" r="0.45"/><circle cx="2.7" cy="3.3" r="0.45"/><circle cx="4.9" cy="3.3" r="0.45"/><circle cx="1.6" cy="5.1" r="0.45"/><circle cx="3.8" cy="5.1" r="0.45"/><circle cx="6.0" cy="5.1" r="0.45"/></g></svg>',
+  };
+
   function cardsHTML(items) {
     return items
       .map(
@@ -255,7 +264,9 @@
     setText("mentor-kicker", M.kicker);
     setHTML("mentor-title", M.heading);
     setText("mentor-lead", M.lead);
-    $("mentor-route").innerHTML = M.countries.map((c) => `<li class="chip">${c}</li>`).join("");
+    $("mentor-route").innerHTML = M.countries
+      .map((c) => `<li class="chip chip--country">${FLAGS[c.code] || ""}<span>${c.name}</span></li>`)
+      .join("");
     setText("mentor-teaching-title", M.teachingTitle);
     setText("mentor-teaching-body", M.teachingParagraph);
     $("mentor-img").alt = M.alt;
