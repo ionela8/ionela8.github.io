@@ -2430,3 +2430,8 @@ body {
     height: 21px;
   }
 }
+
+/* Slightly smaller, calmer display size for the hero name */
+.hero-name {
+  font-size: clamp(2.55rem, 4.6vw, 4.25rem);
+}
