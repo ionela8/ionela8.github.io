@@ -351,7 +351,7 @@ window.SITE_LOCALES = {
       location: "College Station, TX",
       photoCaption: "CERN · Geneva",
       research: { label: "Cercetare", title: "Fizică teoretică", topics: ["Teoria cuantică a câmpurilor", "Gravitație", "Simetrie"] },
-      questions: { label: "Întrebări la care reflectez" },
+      questions: { label: "Întrebări la care chibzuiesc" },
       art: { label: "Muzică & teatru", title: "Chitară · Scenă" },
       mentorship: { label: "Mentorat", title: "Predare și mentorat în știință" },
       cv: { label: "CV", title: "Educație & experiență" },
