@@ -254,7 +254,8 @@ window.SITE_LOCALES = {
           institution: "Texas A&M University",
           role: "Graduate Teaching Assistant · Department of Physics",
           courses: [
-            { title: "Newtonian Mechanics, recitation sections (4 sections, ~25 students each)", term: "Fall 2026" },
+            { title: "Classical Mechanics (Lagrangian & Hamiltonian), Grader under Dr. Abanov", term: "Spring 2027" },
+            { title: "PHYS 206 Newtonian Mechanics, recitation sections (4 sections, ~25 students each)", term: "Fall 2026" },
           ],
         },
         {
@@ -584,7 +585,8 @@ window.SITE_LOCALES = {
           institution: "Texas A&M University",
           role: "Asistentă universitară · Departamentul de Fizică",
           courses: [
-            { title: "Mecanică Newtoniană, seminarii (4 grupe, ~25 de studenți fiecare)", term: "Toamna 2026" },
+            { title: "Mecanică Clasică (Lagrangiană și Hamiltoniană), evaluatoare sub îndrumarea Dr. Abanov", term: "Primăvara 2027" },
+            { title: "PHYS 206 Mecanică Newtoniană, seminarii (4 grupe, ~25 de studenți fiecare)", term: "Toamna 2026" },
           ],
         },
         {
