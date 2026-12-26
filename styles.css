@@ -2686,3 +2686,47 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Student Teaching Evaluations placeholder row + Publications block */
+.ledger-eval {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.eval-placeholder,
+.eval-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.eval-label,
+.eval-link {
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.eval-status {
+  font-size: 0.9rem;
+  font-variant: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.pub-placeholder {
+  padding: 22px 26px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--tile);
+}
+
+.pub-placeholder p {
+  margin: 0;
+  font-size: 1.04rem;
+  font-style: italic;
+  color: var(--ink-2);
+}

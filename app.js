@@ -224,6 +224,13 @@
     $("research-list").innerHTML = C.research.groups
       .map((g) => `<div class="block"><p class="label">${g.title}</p><div class="card-grid">${cardsHTML(g.items)}</div></div>`)
       .join("");
+    if (C.research.publications) {
+      const pub = C.research.publications;
+      const body = pub.items && pub.items.length
+        ? `<div class="card-grid">${cardsHTML(pub.items)}</div>`
+        : `<div class="pub-placeholder"><p>${pub.emptyNote}</p></div>`;
+      $("research-publications").innerHTML = `<p class="label">${pub.title}</p>${body}`;
+    }
     setText("journey-title", C.research.journeyTitle);
     renderTimeline(C);
 
@@ -290,6 +297,13 @@
         </div>`
       )
       .join("");
+
+    if (M.evaluations) {
+      const ev = M.evaluations;
+      $("mentor-eval").innerHTML = ev.href
+        ? `<a class="eval-link" href="${ev.href}" target="_blank" rel="noopener noreferrer"><span>${ev.label}</span><span aria-hidden="true">↗</span></a>`
+        : `<div class="eval-placeholder"><span class="eval-label">${ev.label}</span><span class="eval-status">${ev.status}</span></div>`;
+    }
 
     setText("mentor-activities-title", M.activitiesTitle);
     $("mentor-activities").innerHTML = M.activities

@@ -119,6 +119,11 @@ window.SITE_LOCALES = {
         "I'm working in theoretical physics, with interests in quantum field theory and gravity. My earlier research was mostly computational and experimental.",
       videoAlt: "Ionela writing on a blackboard",
       journeyTitle: "Timeline",
+      publications: {
+        title: "Publications",
+        emptyNote: "Preprints and manuscripts in preparation. Links to arXiv and published work will appear here.",
+        items: [],
+      },
       groups: [
         {
           title: "Theory",
@@ -249,6 +254,11 @@ window.SITE_LOCALES = {
       alt: "Ionela holding the flag of Moldova",
       badge: "Moldova",
       coursesTitle: "Teaching",
+      evaluations: {
+        label: "Student teaching evaluations",
+        status: "Link coming soon",
+        href: "",
+      },
       teachingGroups: [
         {
           institution: "Texas A&M University",
@@ -450,6 +460,11 @@ window.SITE_LOCALES = {
         "Lucrez în fizică teoretică, cu interes pentru teoria cuantică a câmpurilor și gravitație. Cercetarea mea anterioară a fost în mare parte computațională și experimentală.",
       videoAlt: "Ionela scriind pe tablă",
       journeyTitle: "Cronologie",
+      publications: {
+        title: "Publicații",
+        emptyNote: "Preprinturi și articole în pregătire. Linkurile către arXiv și lucrările publicate vor fi adăugate aici.",
+        items: [],
+      },
       groups: [
         {
           title: "Teorie",
@@ -580,6 +595,11 @@ window.SITE_LOCALES = {
       alt: "Ionela ținând drapelul Republicii Moldova",
       badge: "Moldova",
       coursesTitle: "Predare",
+      evaluations: {
+        label: "Evaluări și feedback de la studenți",
+        status: "Link în curând",
+        href: "",
+      },
       teachingGroups: [
         {
           institution: "Texas A&M University",
