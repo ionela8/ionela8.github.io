@@ -251,6 +251,13 @@ window.SITE_LOCALES = {
       coursesTitle: "Teaching",
       teachingGroups: [
         {
+          institution: "Texas A&M University",
+          role: "Graduate Teaching Assistant · Department of Physics",
+          courses: [
+            { title: "Newtonian Mechanics, recitation sections (4 sections, ~25 students each)", term: "Fall 2026" },
+          ],
+        },
+        {
           institution: "St. Olaf College",
           role: "Astronomy & Mathematics Teaching Assistant",
           courses: [
@@ -573,6 +580,13 @@ window.SITE_LOCALES = {
       badge: "Moldova",
       coursesTitle: "Predare",
       teachingGroups: [
+        {
+          institution: "Texas A&M University",
+          role: "Asistentă universitară · Departamentul de Fizică",
+          courses: [
+            { title: "Mecanică Newtoniană, seminarii (4 grupe, ~25 de studenți fiecare)", term: "Toamna 2026" },
+          ],
+        },
         {
           institution: "St. Olaf College",
           role: "Asistentă universitară de Astronomie & Matematică",
