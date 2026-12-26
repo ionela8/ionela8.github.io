@@ -262,11 +262,9 @@
       )
       .join("");
 
-    // Mentorship
+    // Mentorship & Teaching (academic Institution -> Role -> Courses/Activities ledger)
     const M = C.mentorship;
-    setText("mentor-kicker", M.kicker);
     setHTML("mentor-title", M.heading);
-    setText("mentor-lead", M.lead);
     $("mentor-route").innerHTML = M.countries
       .map((c) => `<li class="chip chip--country">${FLAGS[c.code] || ""}<span>${c.name}</span></li>`)
       .join("");
@@ -274,8 +272,36 @@
     setText("mentor-teaching-body", M.teachingParagraph);
     $("mentor-img").alt = M.alt;
     setText("mentor-badge", M.badge);
-    setText("mentor-history-title", M.historyTitle);
-    $("mentor-list").innerHTML = cardsHTML(M.items);
+
+    setText("mentor-courses-title", M.coursesTitle);
+    $("mentor-courses").innerHTML = M.teachingGroups
+      .map(
+        (g) => `
+        <div class="ledger-group">
+          <h3 class="ledger-inst">${g.institution}</h3>
+          <p class="ledger-role">${g.role}</p>
+          <ul class="ledger-courses">
+            ${g.courses
+              .map(
+                (c) => `<li><span class="ledger-course-title">${c.title}</span> <span class="ledger-term">(${c.term})</span></li>`
+              )
+              .join("")}
+          </ul>
+        </div>`
+      )
+      .join("");
+
+    setText("mentor-activities-title", M.activitiesTitle);
+    $("mentor-activities").innerHTML = M.activities
+      .map(
+        (a) => `
+        <div class="ledger-group">
+          <h3 class="ledger-inst">${a.institution}</h3>
+          <p class="ledger-role"><span>${a.role}</span> <span class="ledger-term">(${a.period})</span></p>
+          <p class="ledger-summary">${a.summary}</p>
+        </div>`
+      )
+      .join("");
 
     // CV
     setText("cv-kicker", C.cv.kicker);

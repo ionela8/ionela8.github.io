@@ -233,8 +233,8 @@ window.SITE_LOCALES = {
     },
 
     mentorship: {
-      kicker: "Mentorship",
-      heading: "Mentorship",
+      kicker: "Teaching & mentorship",
+      heading: "Teaching &amp; mentorship",
       countries: [
         { code: "md", name: "Moldova" },
         { code: "ba", name: "Bosnia & Herzegovina" },
@@ -248,12 +248,51 @@ window.SITE_LOCALES = {
       image: "assets/moldova-crop.jpg",
       alt: "Ionela holding the flag of Moldova",
       badge: "Moldova",
-      historyTitle: "Teaching & outreach",
-      items: [
-        { year: "2026–", category: "HAQ Foundation", title: "Mentoring girls in Afghanistan in math and physics", summary: "Supporting girls' education while formal schooling is restricted." },
-        { year: "2021–22", category: "Breakthrough Miami", title: "Physics Teaching Fellow", summary: "Inquiry-based physics for students from underserved communities." },
-        { year: "2020–24", category: "St. Olaf · TEAM-UP & SWiPE", title: "Astronomy & math TA · Women in Physics organizer", summary: "Observing sessions, calculus reviews, alumni panel, community events." },
-        { year: "2017–20", category: "UWC Mostar · Pestalozzi Foundation", title: "Peer mentor & gender-equity workshops", summary: "Mentored 15 girls in their first IB year; workshop for 50 students in Floresti, Moldova." },
+      coursesTitle: "Teaching",
+      teachingGroups: [
+        {
+          institution: "St. Olaf College",
+          role: "Astronomy & Mathematics Teaching Assistant",
+          courses: [
+            { title: "Astronomy observation sessions", term: "Feb 2023 – May 2024" },
+            { title: "Calculus reviews & quantitative problem-solving office hours", term: "Feb 2023 – May 2024" },
+          ],
+        },
+        {
+          institution: "Breakthrough Miami Program",
+          role: "Physics Teaching Fellow",
+          courses: [
+            { title: "Inquiry-Based Physics (curriculum design & instruction)", term: "Summer 2022" },
+            { title: "Interactive Newtonian Mechanics", term: "Summer 2021" },
+          ],
+        },
+      ],
+      activitiesTitle: "Mentoring & outreach",
+      activities: [
+        {
+          institution: "HAQ Foundation",
+          role: "Mathematics & Physics Mentor",
+          period: "Aug 2026 – Present",
+          summary: "Mentoring girls from Afghanistan in mathematics and physics while formal schooling for girls is restricted.",
+        },
+        {
+          institution: "St. Olaf College · TEAM-UP & SWiPE",
+          role: "Student Organizer & Mentor",
+          period: "2020 – 2024",
+          summary: "Organized an alumni career panel and community events supporting women and underrepresented students in physics.",
+        },
+        {
+          institution: "United World College in Mostar",
+          role: "Academic Peer Mentor",
+          period: "2019 – 2020",
+          summary: "Mentored 15 first-year IB students in biology and physics alongside academic and cultural guidance.",
+        },
+        {
+          institution: "Pestalozzi Children's Foundation",
+          role: "Community Workshop Facilitator",
+          period: "2017",
+          summary: "Facilitated an intercultural and gender-equity workshop for 50 students in Floresti, Moldova following an exchange in Trogen, Switzerland.",
+        },
       ],
     },
 
@@ -517,8 +556,8 @@ window.SITE_LOCALES = {
     },
 
     mentorship: {
-      kicker: "Mentorat",
-      heading: "Mentorat",
+      kicker: "Predare & mentorat",
+      heading: "Predare &amp; mentorat",
       countries: [
         { code: "md", name: "Moldova" },
         { code: "ba", name: "Bosnia și Herțegovina" },
@@ -532,12 +571,51 @@ window.SITE_LOCALES = {
       image: "assets/moldova-crop.jpg",
       alt: "Ionela ținând drapelul Republicii Moldova",
       badge: "Moldova",
-      historyTitle: "Predare & implicare",
-      items: [
-        { year: "2026–", category: "Fundația HAQ", title: "Mentorat în matematică și fizică pentru fete din Afganistan", summary: "Sprijin pentru educația fetelor într-un context în care școala le este restricționată." },
-        { year: "2021–22", category: "Breakthrough Miami", title: "Profesoară de fizică", summary: "Fizică prin investigație pentru elevi din comunități defavorizate." },
-        { year: "2020–24", category: "St. Olaf · TEAM-UP & SWiPE", title: "Asistentă de astronomie & matematică · Femei în fizică", summary: "Observații astronomice, seminarii de calcul, panel cu absolvenți, evenimente." },
-        { year: "2017–20", category: "UWC Mostar · Fundația Pestalozzi", title: "Mentor între colegi & ateliere de echitate de gen", summary: "Am mentorat 15 fete în primul an IB; atelier pentru 50 de elevi în Florești, Moldova." },
+      coursesTitle: "Predare",
+      teachingGroups: [
+        {
+          institution: "St. Olaf College",
+          role: "Asistentă universitară de Astronomie & Matematică",
+          courses: [
+            { title: "Sesiuni de observații astronomice", term: "Feb 2023 – Mai 2024" },
+            { title: "Seminarii de calcul diferențial & consultații", term: "Feb 2023 – Mai 2024" },
+          ],
+        },
+        {
+          institution: "Breakthrough Miami Program",
+          role: "Profesoară de Fizică (Teaching Fellow)",
+          courses: [
+            { title: "Fizică prin investigație (proiectare curriculară și predare)", term: "Vara 2022" },
+            { title: "Mecanică Newtoniană interactivă", term: "Vara 2021" },
+          ],
+        },
+      ],
+      activitiesTitle: "Mentorat & implicare",
+      activities: [
+        {
+          institution: "Fundația HAQ",
+          role: "Mentor de Matematică & Fizică",
+          period: "Aug 2026 – Prezent",
+          summary: "Mentorat în matematică și fizică pentru fete din Afganistan, într-un context în care accesul lor la școală este restricționat.",
+        },
+        {
+          institution: "St. Olaf College · TEAM-UP & SWiPE",
+          role: "Organizatoare & Mentor",
+          period: "2020 – 2024",
+          summary: "Am organizat un panel cu absolvenți și evenimente comunitare pentru femei și studenți subreprezentați în fizică.",
+        },
+        {
+          institution: "United World College Mostar",
+          role: "Mentor academic",
+          period: "2019 – 2020",
+          summary: "Am mentorat 15 eleve în primul an de program IB la biologie și fizică, alături de sprijin academic și intercultural.",
+        },
+        {
+          institution: "Fundația Pestalozzi",
+          role: "Facilitatoare de atelier",
+          period: "2017",
+          summary: "Am facilitat un atelier intercultural și de echitate de gen pentru 50 de elevi în Florești, Moldova, după un schimb de studiu în Trogen, Elveția.",
+        },
       ],
     },
 

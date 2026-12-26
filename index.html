@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <!-- ============ HEADER ============ -->
@@ -176,7 +176,6 @@
             <span class="chip chip--glass" id="mentor-badge"></span>
           </figure>
           <div class="split-body">
-            <p class="label label--dot" id="mentor-kicker"></p>
             <h1 class="page-title" id="mentor-title"></h1>
             <ul class="route" id="mentor-route"></ul>
             <div class="note">
@@ -185,9 +184,15 @@
             </div>
           </div>
         </div>
-        <div class="block">
-          <p class="label" id="mentor-history-title"></p>
-          <div class="card-grid" id="mentor-list"></div>
+        <div class="teaching-ledger">
+          <section class="ledger-col" aria-labelledby="mentor-courses-title">
+            <h2 class="ledger-heading" id="mentor-courses-title"></h2>
+            <div id="mentor-courses"></div>
+          </section>
+          <section class="ledger-col" aria-labelledby="mentor-activities-title">
+            <h2 class="ledger-heading" id="mentor-activities-title"></h2>
+            <div id="mentor-activities"></div>
+          </section>
         </div>
       </section>
     </div>
@@ -231,7 +236,7 @@
     </div>
   </footer>
 
-  <script src="content.js?v=20"></script>
-  <script src="app.js?v=20"></script>
+  <script src="content.js?v=21"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>
